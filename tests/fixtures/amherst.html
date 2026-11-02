@@ -1,0 +1,2624 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-type"/>
+<!-- Google Tag Manager for GA4 -->
+<script>(function(w,d,s,l,i){w.GAMeasurementID='G-KSRLV2X6SX';w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+				})(window,document,'script','cpDataLayerGA4','GTM-K73C5PS');</script>
+<!-- End Google Tag Manager for GA4 -->
+<script type="text/javascript">
+					var enableTelemetry = 'false'
+					var aiConfig = {
+					instrumentationKey: '1cde048e-3185-4906-aa46-c92a7312b60f'						
+					}
+					var appInsights = window.appInsights || function (a) { function b(a) { c[a] = function () { var b = arguments; c.queue.push(function () { c[a].apply(c, b) }) } } var c = { config: a }, d = document, e = window; setTimeout(function () { var b = d.createElement('script'); b.src = a.url || 'https://js.monitor.azure.com/scripts/a/ai.0.js', d.getElementsByTagName('script')[0].parentNode.appendChild(b) }); try { c.cookie = d.cookie } catch (a) { } c.queue = []; for (var f = ['Event', 'Exception', 'Metric', 'PageView', 'Trace', 'Dependency']; f.length;)b('track' + f.pop()); if (b('setAuthenticatedUserContext'), b('clearAuthenticatedUserContext'), b('startTrackEvent'), b('stopTrackEvent'), b('startTrackPage'), b('stopTrackPage'), b('flush'), !a.disableExceptionTracking) { f = 'onerror', b('_' + f); var g = e[f]; e[f] = function (a, b, d, e, h) { var i = g && g(a, b, d, e, h); return !0 !== i && c['_' + f](a, b, d, e, h), i } } return c }(aiConfig);
+					window.appInsights = appInsights, appInsights.queue && 0 === appInsights.queue.length;
+					// Add telemetry initializer
+					appInsights.queue.push(function() {
+						appInsights.context.addTelemetryInitializer(function(envelope) {
+							var telemetryItem = envelope.data.baseData;
+							// To check the telemetry item’s type:
+							if (!false)
+							{
+								//If the telemetry is not enabled, we still want to capture Google map custom event, so only allow that
+								if (envelope.name.indexOf('.Event') == -1)
+									return false;
+							}
+						});
+					});						
+					appInsights.trackPageView();
+				</script>
+<script>
+		function populateAntiForgery(token) {
+			var input = document.createElement("input");
+			input.name = "__RequestVerificationToken";
+			input.type = "hidden";
+			input.value = token;
+			var absPat = /^https?:\/\/|^\/\//i;
+			var forms = document.getElementsByTagName("form");
+			for (var i = 0; i < forms.length; i++) {
+				if (forms[i].method == "post" &&
+					!forms[i].querySelector('[name="__RequestVerificationToken"]') &&
+					!absPat.test(forms[i].getAttribute("action"))) {
+					forms[i].appendChild(input.cloneNode());
+				}
+			}
+		}
+
+		function getAntiForgeryToken(callback, error) {
+			var xhr = new XMLHttpRequest();
+			xhr.open("GET", "/antiforgery");
+			xhr.addEventListener("load", function() {
+				try {
+					if (this.status !== 200) {
+						throw Error("Invalid status. Could not retrieve antiforgery token.");
+					}
+					var obj = JSON.parse(this.responseText);
+					callback(obj.token);
+				} catch (e) {
+					typeof error === "function" && error(e);
+				}
+			});
+			xhr.send();
+		}
+
+		getAntiForgeryToken(function(token) {
+			if (document.readyState === "complete"
+				|| document.readyState === "loaded" 
+				|| document.readyState === "interactive") {
+				populateAntiForgery(token);
+				return;
+			}
+			document.addEventListener("DOMContentLoaded", function() {
+				populateAntiForgery(token);
+			}, false);
+		}, console.error);
+	</script>
+<script type="text/javascript">
+		window.departmentHeader = {};
+		window.pageSectionTracker = {};
+		window.isResponsiveEnabled = true;
+		window.isRemoveSetHeights= true;
+		if (window.isRemoveSetHeights) {
+			document.documentElement.className += ' removeSetHeights';
+		}
+		window.mainMenuMediaQuery = 'screen and (max-width: 40em)';
+		window.isMobileBrowserIncludingTablets = false;
+		window.fixedResponsiveMenu = false;
+		window.fullWidthResponsiveMenu = false;
+		window.responsiveMenuHeight = '';
+		window.responsiveMenuFontSize = '';
+		window.isContentAdvisor = false;
+		(function () {
+			window.setSizeCookie = function () {
+				document.cookie = "dpi=" + window.devicePixelRatio + "; path=/";
+				document.cookie = "viewportWidth=" + window.innerWidth + "; path=/";
+				document.cookie = "viewportHeight=" + window.innerHeight + "; path=/";
+				if (screen && screen.width && screen.height) {
+					document.cookie = "screenWidth=" + screen.width + "; path=/";
+					document.cookie = "screenHeight=" + screen.height + "; path=/";
+				}
+				document.cookie = "responsiveGhost=1; path=/";
+			};
+
+			setSizeCookie();
+		}());
+	</script>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script async="" src="https://docaccess.com/docbox.js"></script>
+<meta content="KhLF4MLRQca77cFbab1DnzOd7BVx5C7OizBz6Ej2l8A" name="google-site-verification">
+<meta content="#486877" name="theme-color"/>
+<link href="/images/favicon.ico" rel="icon" type="image/x-icon"/>
+<link href="/images/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+<title>Calendar •  Community (Public)</title>
+<script src="/Assets/Scripts/jQuery/jquery-3.7.1.min.js"></script>
+<script src="/Assets/Scripts/jQuery/jquery-migrate-3.6.0.min.js" type="text/javascript"></script>
+<!--[if IE 6]><script language="JavaScript" type="text/javascript"> var isie6 = true; </script><![endif]-->
+<!--[if IE 7]><script language="JavaScript" type="text/javascript"> var isie7 = true; </script><![endif]-->
+<!--[if IE 8]><script language="JavaScript" type="text/javascript"> var isie8 = true; </script><![endif]-->
+<!--[if IE 9]><script language="JavaScript" type="text/javascript"> var isie8 = true; </script><![endif]-->
+<script type="text/javascript"><!--
+	var intCountryCode = 840;
+	var order = '';
+//--></script>
+<link href="/-681783051.css" rel="stylesheet" type="text/css"/> <link href="/-2140275272.css" rel="stylesheet" type="text/css"/> <link href="/1808519404.css" rel="stylesheet" type="text/css"/>
+<link href="/Assets/Styles/Print.css" media="print" rel="stylesheet" type="text/css"/>
+<script type="text/javascript">
+		window.Pages = window.Pages || {};
+		// FrontEnd RWD initialization
+		window.Pages.rwdReady = $.Deferred();
+		window.Pages.toolBarDeferred = $.Deferred();
+		window.Pages.rwdSetupComplete = $.Deferred();
+		window.Pages.megaMenuLoaded = $.Deferred();
+		window.Pages.angularToolbarComplete = $.Deferred();
+		window.Pages.frontEndToolbarComplete = $.Deferred();
+	</script>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<link href="/App_Themes/CP/nmenu.css" rel="stylesheet" type="text/css"/>
+<!-- Dynamic Header Scripts -->
+<!--Reference Stylesheet-->
+<!--Dynamic Header Styles-->
+<style type="text/css">
+</style>
+<script src="/-1992112027.js" type="text/javascript"></script>
+<script src="/739942322.js" type="text/javascript"></script>
+<!--[if lte IE 8]><link rel="stylesheet" type="text/css" href="/App_Themes/ie8.css"><![endif]-->
+<!--[if lte IE 7]><link rel="stylesheet" type="text/css" href="/App_Themes/ie7.css"><![endif]-->
+<!--[if lte IE 6]><link rel="stylesheet" type="text/css" href="/App_Themes/ie6.css"><![endif]-->
+<!--[if lt IE 9]><script type="text/javascript" src="/Scripts/html5.js"></script><![endif]-->
+<script type="text/javascript">
+		setEditorVariables(false, 840);
+		function getPrintPreviewType() { return 0; } function printPreview() {pPreview(getPrintPreviewType()); }
+	</script>
+<script defer="defer" src="/Assets/Scripts/AlpineJS/3.14.1/alpine.min.js" type="text/javascript"></script>
+</meta></head>
+<body class="wide hideContent">
+<script>jQuery(document).click(function (event) {
+	var target = jQuery(event.target);
+	if (target.attr('src') && target.parents('.image').length && target.parents('.widget').length) {
+		var text = target.attr('title');
+		
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Image',
+				eventAction: 'Image - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.is('button') || target.hasClass('button') || target.parents().hasClass('button')) {
+		var text = "";
+		if (target.parents('.button')[0]) {
+			text = target.parents('.button').first().text();
+		} else if (target.text().length) {
+			text = target.text();
+		} else if (target.attr('title').length) {
+			text = target.attr('title');
+		}
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Button',
+				eventAction: 'Button - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetCustomHtml').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Custom Html',
+				eventAction: 'Custom Html Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.editor').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Editor',
+				eventAction: 'Editor Link Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.GraphicLinks').length) {
+		var text = "";
+		var targetGraphicLink = target;
+		if (target.hasClass('widgetGraphicLinksLink')) {
+			targetGraphicLink = jQuery(target.children()[0]);
+		}
+		if (targetGraphicLink.hasClass('text')) {
+			text = targetGraphicLink.text();
+		} else if (targetGraphicLink.attr('src').length) {
+			if (targetGraphicLink.attr('alt').length) {
+				text = targetGraphicLink.attr('alt');
+			} else {
+				text = targetGraphicLink.attr('src');
+			}
+		} else {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Graphic Links',
+				eventAction: 'Graphic Link - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.InfoAdvanced').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Info Advanced',
+				eventAction: 'Info Advanced Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.list').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'List',
+				eventAction: 'List Clicked',
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.megaMenuItem').length || target.parents('.topMenuItem').length) {
+		var megaMenuText = jQuery('.topMenuItem.mouseover').find('span').text();
+		var breadCrumbs = [];
+		jQuery('.breadCrumbs > li').each(function () {
+			 breadCrumbs.push(this.textContent);
+		});
+		var pageTitle = breadCrumbs.join('>');
+		var subTitleText = target.parents('.megaMenuItem').children('.widgetTitle').children().text();
+		var text = "";
+		if (pageTitle) {
+			text += pageTitle + " | ";
+		} else {
+			text += document.title + ' - ';
+		}
+		if (target.text() == "" && megaMenuText == "") {
+			text += "N/A";
+		} else if (target.text().length && megaMenuText.length) {
+			if (megaMenuText == target.text()) {
+				text += megaMenuText;
+			} else {
+				text += megaMenuText + " - " + subTitleText + " - " + target.text();
+			}
+		} else if (target.text() == "") {
+			text += megaMenuText;
+		} else {
+			text += target.text();
+		}
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Mega Menu',
+				eventAction: 'Mega Menu : ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetNewsFlash').length && target.parents('.widgetItem').length) {
+		var text = jQuery(target.parents('.widgetItem')[0]).find('.widgetTitle').children().text();
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'News Flash',
+				eventAction: 'News Flash - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.hasClass('widgetQuickLinksLink') || target.find('.widgetQuickLinksLink').length) {
+		var text = target.text();
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Quick Links',
+				eventAction: 'Quick Links - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.attr('src') && target.parents('.cpSlideshow').length) {
+		var text = target.attr('title');
+		if (!text.length) {
+			text = "N/A";
+		}
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Slideshow',
+				eventAction: 'Slideshow - ' + text,
+				eventLabel: window.location.href
+			});
+	}
+	if (target.parents('.widgetText').length) {
+		ga('send',
+			{
+				hitType: 'event',
+				eventCategory: 'Text',
+				eventAction: 'Text Link Clicked',
+				eventLabel: window.location.href
+			});
+	}
+});</script>
+<div class="cp-PopOver cp-PopOver--modal cp-AdminWrap" id="popoverModal" style="position: fixed; display: none;">
+<div class="cp-PopOver-header">
+<h3 class="cp-PopOver-title"></h3>
+<button class="cp-Btn cp-PopOver-close" onclick="closePopOverModal(event)">
+<svg alt="close" class="cp-Icon--close" title="close">
+<use xlink:href="#iconClose" xmlns:xlink="http://www.w3.org/1999/xlink"></use>
+</svg>
+</button>
+</div>
+<div class="cp-PopOver-body" id="cpPopOverBody">
+<form id="cpPopOverForm" name="cpPopOverForm" novalidate=""></form>
+</div>
+<div class="cp-PopOver-footer" id="cpPopOverFooter">
+<div class="cp-BtnGroup" id="actionButtons">
+<!-- Action buttons will be dynamically added here -->
+</div>
+</div>
+</div>
+<div id="fb-root"></div>
+<div id="skipToContentLinks">
+<a class="skipToContentLink" href="#contentarea" target="_self">Skip to Main Content</a>
+</div>
+<form id="frmReferenceFormForTelerikEditorDialogs"></form>
+<input id="GoogleMapsKey" type="hidden" value="AIzaSyDWUuE-ifkbhxblF920N8MjpBdTg1Wt784"/>
+<input id="cpcDomain" type="hidden" value="https://cp-civicplusuniversity2.civicplus.com"/>
+<input id="hdnStructureID" type="hidden" value="7">
+<input id="hdnContentCollectionID" type="hidden" value="d16b5220-7ac9-4069-817c-b729c18f61e9"/>
+<input id="hdnWorkingCopyID" type="hidden" value="00000000-0000-0000-0000-000000000000"/>
+<input id="hdnThemeID" type="hidden" value="10"/>
+<input id="pageIsFrontEnd" type="hidden" value="true"/>
+<input id="pageModuleID" type="hidden" value="58"/>
+<input id="pagePageID" type="hidden"/>
+<input id="hdnModuleID" type="hidden" value="58"/>
+<div id="stickyPlaceholder"></div>
+<div class="outer-wrap" id="outer-wrap">
+<div class="inner-wrap" id="inner-wrap">
+<div class="cpToolbars newCP mui-fixed" id="divToolbars" style="">
+</div>
+<div id="bodyWrapper">
+<div class="mainNavHolderMobile" id="mainNavHolderMobile"></div>
+<div data-cprole="structuralContainer" id="bodyContainerTS">
+<!-- Header Container --><header class="fixedTopTS" data-cprole="structuralContainer" id="headerContainerTS">
+<div class="siteWrap"><div class="bannerLogoTS empty" data-cprole="banner" id="bannerLogoTS">
+<a class="bannerObject" href="/" id="bannerLogoTS-26" style="			display: block; text-align: center;
+" target="_self"><img alt="Amherst Massachusetts Web Logo" class="bannerObject" height="50" src="/ImageRepository/Document?documentID=53994" width="215"/></a>
+</div><nav class="siteNav mainNav" data-cprole="nav" id="mainNav" role="navigation">
+<ol class="rootNavMenu" data-parent="1" id="mainNavMenu" role="menu"><!--
+--><li class="topMenuItem" data-displaymegamenu="True" data-pageid="27" id="MainItem27" role="none"><!--
+--><!--
+--> <a aria-controls="mainNavMegaMenu27" aria-expanded="false" aria-haspopup="true" class="navMainItem mainNavItem mainNavItem1" href="/27/Your-Government" id="mainNavYourGovernment" role="menuitem" target="_self">   Your Government  </a> <!--
+--><!--
+--></li><!-- --><li class="topMenuItem" data-displaymegamenu="True" data-pageid="64" id="MainItem64" role="none"><!--
+--><!--
+--> <a aria-controls="mainNavMegaMenu64" aria-expanded="false" aria-haspopup="true" class="navMainItem mainNavItem mainNavItem2" href="/64/Departments" id="mainNavDepartments" role="menuitem" target="_self">   Departments  </a> <!--
+--><!--
+--></li><!-- --><li class="topMenuItem" data-displaymegamenu="True" data-pageid="3570" id="MainItem3570" role="none"><!--
+--><!--
+--> <a aria-controls="mainNavMegaMenu3570" aria-expanded="false" aria-haspopup="true" class="navMainItem mainNavItem mainNavItem3" href="/3570/Our-Community" id="mainNavOurCommunity" role="menuitem" target="_self">   Our Community  </a> <!--
+--><!--
+--></li><!-- --><li class="topMenuItem" data-displaymegamenu="True" data-pageid="35" id="MainItem35" role="none"><!--
+--><!--
+--> <a aria-controls="mainNavMegaMenu35" aria-expanded="false" aria-haspopup="true" class="navMainItem mainNavItem mainNavItem4" href="/35/Business" id="mainNavBusiness" role="menuitem" target="_self">   Business  </a> <!--
+--><!--
+--></li><!-- --><li class="topMenuItem" data-displaymegamenu="True" data-pageid="1977" id="MainItem1977" role="none"><!--
+--><!--
+--> <a aria-controls="mainNavMegaMenu1977" aria-expanded="false" aria-haspopup="true" class="navMainItem mainNavItem mainNavItem5" href="/1977/How-Do-I" id="mainNavHowDoI" role="menuitem" target="_self">   How Do I...  </a> <!--
+--><!--
+--></li><!-- -->
+</ol>
+<script type="text/javascript">
+		(function () {
+			function setupMenu() {
+				const menuID = 'mainNavMenu';
+				const menuType = MAIN_MENU;
+
+				//setup menu manager properties for main menu
+				if (!menuManager.mobileMainNav && true)
+					menuManager.adjustMainItemsWidth('#' + menuID);
+				menuManager.isMainMenuEditable = false;
+				menuManager.mainMenuMaxSubMenuLevels = 4;
+				menuManager.setMOMMode(2, menuType);
+
+				//Init main menu
+				const setupDraggable = menuManager.isMainMenuEditable;
+				const urlToGetHiddenMenus = '/Pages/MenuMain/HiddenMainSubMenus?pageID=1&moduleID=58&themeID=10&menuContainerID=mainNav';
+
+				menuManager.setupMenu(menuID, 'mainNav', menuType, setupDraggable, urlToGetHiddenMenus);
+				menuManager.mainMenuInit = true;
+				menuManager.mainMenuTextResizer = true;
+				if (1.00 > 0)
+					menuManager.mainMenuTextResizerRatio = 1.00;
+				if (window.isResponsiveEnabled)
+					menuManager.mainMenuReady.resolve();
+
+			}
+
+			if (document.readyState === "complete"
+				|| document.readyState === "loaded"
+				|| document.readyState === "interactive") {
+				setupMenu();
+				return;
+			}
+
+			document.addEventListener("DOMContentLoaded", setupMenu);
+		})();
+	</script>
+<aside class="megaMenu" data-cprole="megaMenu" id="megaMenu" style="display: none;"><input id="megaMenuPopupDirection" type="hidden" value="0"/><input id="megaMenuWidthReference" type="hidden" value="0"/><aside class="contentTop mainNavMegaMenu megaMenuContainer pageID_27 hidden" data-cprole="contentContainer" data-orientation="horizontal" id="mainNavMegaMenu27" role="menu"> <div class="pageContent cpGrid cpGrid24 showInMobile" data-containerid="7811db7c-6c23-42f5-96c3-b271b2080a16" id="cc7811db7c-6c23-42f5-96c3-b271b2080a16">
+</div>
+</aside><aside class="contentTop mainNavMegaMenu megaMenuContainer pageID_64 hidden" data-cprole="contentContainer" data-orientation="horizontal" id="mainNavMegaMenu64" role="menu"> <div class="pageContent cpGrid cpGrid24 showInMobile" data-containerid="a54de7f6-116b-47ac-9dcb-67374f68d1cb" id="cca54de7f6-116b-47ac-9dcb-67374f68d1cb">
+</div>
+</aside><aside class="contentTop mainNavMegaMenu megaMenuContainer pageID_3570 hidden" data-cprole="contentContainer" data-orientation="horizontal" id="mainNavMegaMenu3570" role="menu"> <div class="pageContent cpGrid cpGrid24 showInMobile" data-containerid="a33813b5-cf1c-4179-ac1f-6cc4daf3125c" id="cca33813b5-cf1c-4179-ac1f-6cc4daf3125c">
+</div>
+</aside><aside class="contentTop mainNavMegaMenu megaMenuContainer pageID_35 hidden" data-cprole="contentContainer" data-orientation="horizontal" id="mainNavMegaMenu35" role="menu"> <div class="pageContent cpGrid cpGrid24 showInMobile" data-containerid="d6431812-71da-4fa8-a8fe-1308c7706dcc" id="ccd6431812-71da-4fa8-a8fe-1308c7706dcc">
+</div>
+</aside><aside class="contentTop mainNavMegaMenu megaMenuContainer pageID_1977 hidden" data-cprole="contentContainer" data-orientation="horizontal" id="mainNavMegaMenu1977" role="menu"> <div class="pageContent cpGrid cpGrid24 showInMobile" data-containerid="2c8bd925-8fb6-4a1f-bd3d-795602b88dce" id="cc2c8bd925-8fb6-4a1f-bd3d-795602b88dce">
+</div>
+</aside></aside></nav></div>
+</header><!-- Banner --><div class="noOverflowTS" data-cprole="structuralContainer" id="bannerContainerTS">
+<div data-cprole="banner" id="banner1"><!-- Subnav --><div data-cprole="structuralContainer" id="subnavContainerTS">
+<div class="siteWrap"><div data-cprole="contentContainer" id="deptTS"> <div class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile" data-containerid="fd6cd4de-8269-43f6-b261-c81843dda9b8" id="ccfd6cd4de-8269-43f6-b261-c81843dda9b8">
+<div class="row outer wide"><!--
+--><div class="outer col col24 first last" data-widgetcontainerid="e5fc65b8-b2bb-4b8a-808d-87018580c4a4" style="">
+<div class="row nest first last wide">
+<div class="inner col col24 first last id320cef19-38d4-4572-8354-124c2780e5e0" data-widgetcontainerid="320cef19-38d4-4572-8354-124c2780e5e0" style="">
+<div data-widget-controller-path="/GraphicLinks/Widget" data-widget-id="40351a0f-b62f-4de2-a30c-6e0a6572fed8">
+<div class="widget widgetGraphicLinks skin24 widgetOptionSet20 wide" data-elementqueryclasses='{"wide-narrow":"min-width:1em"}' data-elementquerymatch="matchMultiColumn" data-elementqueryunmatch="unmatchMultiColumn" data-modulewidgettype="graphicLinks" id="graphicLinkWidget40351a0f-b62f-4de2-a30c-6e0a6572fed8">
+<div class="widgetHeader">
+<div class="">
+</div>
+</div>
+<div class="widgetBody cpGrid cpGrid3">
+<nav aria-labelledby="GraphicLinkHeaderText" class="widgetGraphicLinksNav">
+<div class="row wide">
+<!--
+--><div class="col col1 first"><ul class="semanticList"><!--
+--><li class="widgetItem GraphicLinks">
+<div>
+<a class="fancyButton fancyButton469" href="https://www.amherstpd.org/" target="_self">
+<span>
+<span><span class="text">Police</span></span>
+</span>
+</a>
+</div>
+<style scoped="scoped">.fancyButton469.fancyButton:link,.fancyButton469.fancyButton:visited, .fancyButton469div.fancyButton{
+	padding-left: 35px;
+	background-image: url('/ImageRepository/Document?documentID=52574');
+	background-repeat: no-repeat;
+	background-position: left center;
+}
+.fancyButton469.fancyButton:hover,.fancyButton469.fancyButton:focus,.fancyButton469.fancyButton:active,.fancyButton469.fancyButton.hover{
+}
+.fancyButton469.fancyButton:link > span,.fancyButton469.fancyButton:visited > span, .fancyButton469div.fancyButton > span{
+}
+.fancyButton469.fancyButton:hover > span,.fancyButton469.fancyButton:focus > span,.fancyButton469.fancyButton:active > span,.fancyButton469.fancyButton.hover > span{
+}
+.fancyButton469.fancyButton .text{
+	color: #282021;
+	font-size: .9em;
+	font-family: "Montserrat";
+	text-align: left;
+	font-weight: 700;
+	text-decoration: none;
+	background-repeat: no-repeat;
+	background-position: left top;
+height: 24px;text-transform: uppercase;}
+.fancyButton469.fancyButton:hover .text,.fancyButton469.fancyButton:focus .text,.fancyButton469.fancyButton:active .text,.fancyButton469.fancyButton.hover .text{
+	text-decoration: underline;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+</style>
+</li><!--
+--></ul></div><!-- --><div class="col col1"><ul class="semanticList"><!--
+--><li class="widgetItem GraphicLinks">
+<div>
+<a class="fancyButton fancyButton470" href="/124/Fire" target="_self">
+<span>
+<span><span class="text">Fire</span></span>
+</span>
+</a>
+</div>
+<style scoped="scoped">.fancyButton470.fancyButton:link,.fancyButton470.fancyButton:visited, .fancyButton470div.fancyButton{
+	padding-left: 35px;
+	background-image: url('/ImageRepository/Document?documentID=52572');
+	background-repeat: no-repeat;
+	background-position: left center;
+}
+.fancyButton470.fancyButton:hover,.fancyButton470.fancyButton:focus,.fancyButton470.fancyButton:active,.fancyButton470.fancyButton.hover{
+}
+.fancyButton470.fancyButton:link > span,.fancyButton470.fancyButton:visited > span, .fancyButton470div.fancyButton > span{
+}
+.fancyButton470.fancyButton:hover > span,.fancyButton470.fancyButton:focus > span,.fancyButton470.fancyButton:active > span,.fancyButton470.fancyButton.hover > span{
+}
+.fancyButton470.fancyButton .text{
+	color: #282021;
+	font-size: .9em;
+	font-family: "Montserrat";
+	text-align: left;
+	font-weight: 700;
+	text-decoration: none;
+	background-repeat: no-repeat;
+	background-position: left top;
+height: 24px;text-transform: uppercase;}
+.fancyButton470.fancyButton:hover .text,.fancyButton470.fancyButton:focus .text,.fancyButton470.fancyButton:active .text,.fancyButton470.fancyButton.hover .text{
+	text-decoration: underline;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+</style>
+</li><!--
+--></ul></div><!-- --><div class="col col1 last"><ul class="semanticList"><!--
+--><li class="widgetItem GraphicLinks">
+<div>
+<a class="fancyButton fancyButton671" href="/3655/Community-Responders-for-Equity-Safety-S" target="_self">
+<span>
+<span><span class="text">CRESS</span></span>
+</span>
+</a>
+</div>
+<style scoped="scoped">.fancyButton671.fancyButton:link,.fancyButton671.fancyButton:visited, .fancyButton671div.fancyButton{
+	padding-left: 35px;
+	background-image: url('/ImageRepository/Document?documentID=75174');
+	background-repeat: no-repeat;
+	background-position: left center;
+}
+.fancyButton671.fancyButton:hover,.fancyButton671.fancyButton:focus,.fancyButton671.fancyButton:active,.fancyButton671.fancyButton.hover{
+}
+.fancyButton671.fancyButton:link > span,.fancyButton671.fancyButton:visited > span, .fancyButton671div.fancyButton > span{
+}
+.fancyButton671.fancyButton:hover > span,.fancyButton671.fancyButton:focus > span,.fancyButton671.fancyButton:active > span,.fancyButton671.fancyButton.hover > span{
+}
+.fancyButton671.fancyButton .text{
+	color: #282021;
+	font-size: .9em;
+	font-family: "Montserrat";
+	text-align: left;
+	font-weight: 700;
+	text-decoration: none;
+	background-repeat: no-repeat;
+	background-position: left top;
+height: 24px;text-transform: uppercase;}
+.fancyButton671.fancyButton:hover .text,.fancyButton671.fancyButton:focus .text,.fancyButton671.fancyButton:active .text,.fancyButton671.fancyButton.hover .text{
+	text-decoration: underline;
+	background-repeat: no-repeat;
+	background-position: left top;
+
+
+}
+</style>
+</li><!--
+--></ul></div><!-- -->
+</div>
+</nav>
+</div>
+<div class="widgetFooter">
+</div>
+</div>
+</div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --></div> <!-- outer row -->
+</div>
+</div><div data-cprole="contentContainer" id="searchTS"> <div class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile" data-containerid="3d7bac39-ac21-42e6-ad26-f1fbb5757c53" id="cc3d7bac39-ac21-42e6-ad26-f1fbb5757c53">
+<div class="row outer wide"><!--
+--><div class="outer col col24 first last" data-widgetcontainerid="f7baa3f4-4725-43e4-abe7-ff9240b70038" style="">
+<div class="row nest first last wide">
+<div class="inner col col24 first last idcec7901b-acdc-403d-b857-dbbd2414bc00" data-widgetcontainerid="cec7901b-acdc-403d-b857-dbbd2414bc00" style="">
+<div data-widget-controller-path="/Layout/WidgetSearch" data-widget-id="78039a5c-928c-4389-b4eb-257b72401b28">
+<script defer="" src="/Common/Controls/jquery-ui-1.14.2/jquery-ui.min.js" type="text/javascript"></script>
+<script defer="" src="/Areas/Layout/Assets/Scripts/Search.js" type="text/javascript"></script>
+<script defer="" type="text/javascript">
+
+		$(document).ready(function () {
+			try {
+				// Minimum characters required before performing a search/autocomplete
+				var minPrefixLength = 3;
+				var autoCompleteDebounceDelay = 500;
+				var searchFieldSelector = "#searchField" + '78039a5c-928c-4389-b4eb-257b72401b28';
+				var checkboxSelector = "#ysnSearchOnlyDept" + '78039a5c-928c-4389-b4eb-257b72401b28';
+				var buttonSelector = ".widgetSearchButton" + '78039a5c-928c-4389-b4eb-257b72401b28';
+				var autoCompleteCache = {};
+				var autoCompleteCacheKeys = [];
+				var autoCompleteCacheLimit = 25;
+				var currentAutoCompleteRequest = null;
+				var currentAutoCompleteRequestKey = null;
+				var autoCompleteDebounceTimer = null;
+				var autoCompleteDebounceKey = null;
+				var pendingAutoCompleteResponses = [];
+
+				function normalizeAutoCompleteTerm(term) {
+					return $.trim((term || "") + "").replace(/\s+/g, " ");
+				}
+
+				function shouldSearch(term) {
+					return normalizeAutoCompleteTerm(term).length >= minPrefixLength;
+				}
+
+				function getAutoCompleteUrl() {
+					return '/Search/AutoComplete' + ($(checkboxSelector).is(':checked') || false? '?departmentId=0' : '');
+				}
+
+				function getAutoCompleteCacheKey(requestUrl, term) {
+					return requestUrl + "|" + term.toLowerCase();
+				}
+
+				function cacheAutoCompleteResult(cacheKey, data) {
+					if (!Object.prototype.hasOwnProperty.call(autoCompleteCache, cacheKey)) {
+						autoCompleteCacheKeys.push(cacheKey);
+						if (autoCompleteCacheKeys.length > autoCompleteCacheLimit) {
+							delete autoCompleteCache[autoCompleteCacheKeys.shift()];
+						}
+					}
+					autoCompleteCache[cacheKey] = data;
+				}
+
+				function respondToPendingAutoComplete(data) {
+					var responses = pendingAutoCompleteResponses;
+					pendingAutoCompleteResponses = [];
+					for (var i = 0; i < responses.length; i++) {
+						responses[i](data);
+					}
+				}
+
+				function cancelPendingAutoComplete() {
+					clearTimeout(autoCompleteDebounceTimer);
+					autoCompleteDebounceKey = null;
+					if (currentAutoCompleteRequest != null) {
+						currentAutoCompleteRequest.abort();
+						currentAutoCompleteRequest = null;
+					}
+					currentAutoCompleteRequestKey = null;
+					respondToPendingAutoComplete([]);
+				}
+
+				function createWidgetAutoCompleteSource(options) {
+					return function (request, response) {
+						var term = normalizeAutoCompleteTerm(request.term);
+						if (!options.shouldSearch(term)) {
+							response([]);
+							return;
+						}
+
+						var requestUrl = options.url();
+						var cacheKey = getAutoCompleteCacheKey(requestUrl, term);
+						if (Object.prototype.hasOwnProperty.call(autoCompleteCache, cacheKey)) {
+							response(autoCompleteCache[cacheKey]);
+							if (options.success) {
+								options.success(autoCompleteCache[cacheKey]);
+							}
+							return;
+						}
+
+						if (currentAutoCompleteRequestKey === cacheKey || autoCompleteDebounceKey === cacheKey) {
+							pendingAutoCompleteResponses.push(response);
+							return;
+						}
+
+						cancelPendingAutoComplete();
+						autoCompleteDebounceKey = cacheKey;
+						pendingAutoCompleteResponses.push(response);
+						autoCompleteDebounceTimer = setTimeout(function () {
+							autoCompleteDebounceKey = null;
+							currentAutoCompleteRequestKey = cacheKey;
+							currentAutoCompleteRequest = $.ajax({
+								url: requestUrl,
+								dataType: "json",
+								timeout: options.timeout,
+								data: {
+									term: term,
+								},
+								success: function (data) {
+									if (currentAutoCompleteRequestKey === cacheKey) {
+										cacheAutoCompleteResult(cacheKey, data);
+										respondToPendingAutoComplete(data);
+										if (options.success) {
+											options.success(data);
+										}
+									}
+								},
+								error: function (xmlhttprequest, textstatus, message) {
+									if (textstatus === "abort") {
+										return;
+									}
+
+									if (options.error) {
+										options.error(xmlhttprequest, textstatus, message);
+									}
+
+									respondToPendingAutoComplete([]);
+								},
+								complete: function (xmlhttprequest) {
+									if (currentAutoCompleteRequest === xmlhttprequest) {
+										currentAutoCompleteRequest = null;
+										currentAutoCompleteRequestKey = null;
+									}
+								}
+							});
+						}, options.delay);
+					};
+				}
+
+				// click handler for search buttons
+				$(buttonSelector).click(function (e) {
+					e.preventDefault();
+					var $btn = $(this);
+					var $field = $btn.siblings(".widgetSearchBox");
+					var term = $field.val() + "";
+					if (!shouldSearch(term)) {
+						// do nothing until user types enough characters
+						$field.focus();
+						return;
+					}
+
+					if ($(checkboxSelector).is(':checked') || false)
+					{
+						doWidgetSearch($.trim(term), Number(0));
+					}
+					else {
+						doWidgetSearch($.trim(term), 0);
+					}
+				});
+
+				// enter key handler for the search field
+				$(searchFieldSelector).keypress(function (e) {
+					var code = e.which || e.keyCode;
+					if (code === 13) {
+						e.preventDefault();
+						var $this = $(this);
+						var term = $this.val() + "";
+						if (!shouldSearch(term)) {
+							// do nothing until user types enough characters
+							$this.focus();
+							return false;
+						}
+
+						if ($(checkboxSelector).is(':checked') || false) {
+							doWidgetSearch($.trim(term), Number(0));
+						} else {
+							doWidgetSearch($.trim(term), 0);
+						}
+						return false;
+					}
+					return true;
+				});
+
+				// autocomplete: set minLength and guard source
+				if (true) {
+					var $searchField = $(searchFieldSelector).autocomplete({
+						minLength: minPrefixLength,
+						source: createWidgetAutoCompleteSource({
+							delay: autoCompleteDebounceDelay,
+							timeout: 10000,
+							shouldSearch: shouldSearch,
+							url: getAutoCompleteUrl,
+							success: function () {
+								$('.autoCompleteError').remove();
+							},
+							error: function (xmlhttprequest, textstatus, message) {
+								if (textstatus === "timeout") {
+									if ($(searchFieldSelector).siblings('.autoCompleteError').length == 0)
+										$('<span class="autoCompleteError"><p class="alert error">Search autocomplete is currently not responding. Please try again later.</p></span>').insertAfter($(searchFieldSelector));
+								}
+							}
+						}),
+						html: true,
+						delay: 0,
+						select: function (event, ui) {
+							$(this).val(ui.item.value);
+							$(this).next().click();
+						}
+					});
+
+					$searchField.data("ui-autocomplete")._renderItem = function (ul, item) {
+						return $("<li class=\"itemList\"></li>")
+							.data("ui-autocomplete-item", item)
+							.append("<a>" + item.label + "</a>")
+							.appendTo(ul);
+					};
+				}
+
+				// keep searchBtnApplyQuery consistent with prefix rule
+				window.searchBtnApplyQuery = function() {
+					var $field = $(searchFieldSelector);
+					var term = $field.val() + "";
+					if (shouldSearch(term)) {
+						// update href for the icon/button (if present)
+						var btn = document.getElementById("btnSearchIcon");
+						if (btn) btn.href = "/Search?searchPhrase=" + encodeURIComponent($.trim(term));
+					} else {
+						var btn = document.getElementById("btnSearchIcon");
+						if (btn) btn.href = "#";
+					}
+				};
+			}
+			catch(e) {} //we're going to eat this error. Autocomplete won't work but we dont wan't to break anything else on the page.
+		});
+	</script>
+<section aria-label="Search" class="widget widgetSearch skin18 widgetOptionSet30" id="widgetPreviewSearch" style="display: block;">
+<!-- For the button right and inside -->
+<div class="widgetBody buttonRightInside">
+<input class="widgetSearchBox widgetSearchBox78039a5c-928c-4389-b4eb-257b72401b28" cp5ph="true" id="searchField78039a5c-928c-4389-b4eb-257b72401b28" name="searchField" onchange="searchBtnApplyQuery();" placeholder="Search..." type="text" value="">
+<a class="widgetSearchButton widgetSearchButton78039a5c-928c-4389-b4eb-257b72401b28" href="/Search/Results" id="btnSearchIcon" role="button"><img alt="Go to Site Search" class="imageHover" data-hover="/ImageRepository/Document?documentID=52555" data-image="/ImageRepository/Document?documentID=52554" src="/ImageRepository/Document?documentID=52554"/></a>
+<label aria-hidden="true" class="searchLabel" for="searchField78039a5c-928c-4389-b4eb-257b72401b28">Search</label>
+</input></div>
+</section>
+<style scoped="">
+	  
+		.widgetSearch ::-webkit-input-placeholder {
+		color: #2e2d2f;
+	  }
+		.widgetSearch :-moz-placeholder { /* Firefox 18- */
+	   color: #2e2d2f;
+	}
+		.widgetSearch ::-moz-placeholder {  /* Firefox 19+ */
+	   color: #2e2d2f;
+	}
+	.widgetSearch :-ms-input-placeholder {
+	   color: #2e2d2f;
+	}
+	
+
+	.widgetSearch .widgetBody .widgetSearchBox78039a5c-928c-4389-b4eb-257b72401b28
+	{
+		color: #2e2d2f;
+		background: #eeeeee; height: 53px; padding: 0 60px 0 20px; border: 0; border-radius: 30px;  font-family: Montserrat; font-size: 1.1em; font-weight: 500;
+	}
+	.widgetSearch .widgetBody .widgetSearchButton78039a5c-928c-4389-b4eb-257b72401b28
+	{
+		margin: 6px 6px 0 0;
+	}
+	.widgetSearch .widgetSearch-onlyDept78039a5c-928c-4389-b4eb-257b72401b28
+	{
+		display: inline-block;
+		color: #333;
+		
+		
+		 padding-top: 10px;
+	}
+	#ysnSearchOnlyDept78039a5c-928c-4389-b4eb-257b72401b28
+	{
+		position: relative;
+		top: .125em;
+	}
+
+</style>
+<link href="/Common/Controls/jquery-ui-1.14.2/jquery-ui.min.css" rel="stylesheet"/>
+<link href="/Common/Controls/jquery-ui-1.14.2/jquery-ui.theme.min.css" rel="stylesheet"/>
+<script type="text/javascript">
+	//Updates search icons href to have the correct queryString
+	function searchBtnApplyQuery() {
+		document.getElementById("btnSearchIcon").href = "/Search?searchPhrase=" + document.getElementById("searchField78039a5c-928c-4389-b4eb-257b72401b28").value;
+	}
+</script>
+</div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --></div> <!-- outer row -->
+</div>
+</div></div>
+</div><div data-cprole="structuralContainer" id="bannerSizingTS">
+<div data-cprole="structuralContainer" id="bannerSearchTS">
+<div class="siteWrap2"><div data-cprole="contentContainer" id="welcomeTS"> <div class="pageContent cpGrid cpGrid24 showInMobile" data-containerid="930abddc-4862-4499-93de-656bcd1c8a31" id="cc930abddc-4862-4499-93de-656bcd1c8a31">
+</div>
+</div></div>
+</div>
+</div>
+<div id="banner1-25" style="display: none"></div>
+<script type="text/javascript">
+				$(window).on("load", function () {
+					$.when(window.Pages.rwdSetupComplete)
+						.done(function () {
+							renderBanner('banner1-25',
+								'banner1',
+								{"BannerOptionID":25,"ThemeID":10,"SlotName":"banner1","Name":"Default","IsDefault":true,"BannerMode":1,"SlideShowSlideTiming":"5","SlideshowTransition":0,"SlideShowTransitionTiming":"1","ImageScale":true,"ImageAlignment":1,"ImageScroll":true,"MuteSound":true,"VideoType":0,"Status":40,"SlideshowControlsPosition":0,"SlideshowControlsAlignment":0,"SlideshowBannerControlsColorScheme":0,"DisplayVideoPauseButton":false,"VideoPauseButtonAlignment":1,"VideoPauseButtonControlsAlignment":0,"VideoPauseButtonStyle":"#FFFFFF","VideoPauseButtonBackgroundStyle":"#000000","VideoPauseButtonAlignmentClass":"alignRight viewport","DisplaySlideshowPauseButton":true,"SlideshowControlsColor":"#FFFFFF","SlideshowControlsBackgroundColor":"#000000","SlideshowPauseButtonClass":"isHidden","BannerImages":[{"BannerImageID":96,"BannerOptionID":25,"FileName":"/ImageRepository/Document?documentID=54007","Height":316,"Width":2200,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":1,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null}],"BannerVideos":[],"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/"},
+								{"BannerImageID":96,"BannerOptionID":25,"FileName":"/ImageRepository/Document?documentID=54007","Height":316,"Width":2200,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":1,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null},
+								'/App_Themes/2020 - Simple/Images/',
+								'<img alt="" class="bannerObject" src="/ImageRepository/Document?documentID=54007" />');
+						});
+				});
+			</script>
+</div>
+</div><!-- Content container --><div data-cprole="structuralContainer" id="mainContainerTS">
+<div class="siteWrap2"><div class="mainWrap" data-cprole="structuralContainer" id="mainWrapTS" role="main">
+<div class="outerContentWrap" data-cprole="structuralContainer" id="outerContentWrapTS">
+<div class="contentWrap" data-cprole="structuralContainer" id="contentWrapTS">
+<div class="breadCrumbContainer" data-cprole="breadCrumbs" id="breadCrumbs"> <ol class="semanticList breadCrumbs">
+<li><a class="breadCrumb" href="/">Home</a></li><li><a aria-current="page" class="breadCrumb" href="">Calendar</a></li>
+</ol>
+</div>
+<div data-cprole="mainContentContainer" id="moduleContent">
+<div id="ctl00_ctl00_MainContent_BodyWrapper">
+<script type="text/javascript"><!--
+	var isie6 = false, isie7 = false, isie6or7 = false;
+	var intCountryCode = 840;
+
+	function setUrlLength(editor) {
+		//Toggle Image Context Menu Items
+		setMenuItems(editor);
+		//setContentBackgroundColor(editor);
+		removeIEParagraphs(editor);
+	}
+	function setUrlLengthAndToolToggle(editor) {
+		var minToolsGroups = 2; // Number of MinimumSetOfTools tools groups.
+		
+		// Hide the MinimumSetOfTools on load.
+		var toolbar = editor.get_toolContainer(); // Get toolbar container.
+		var toolgroups = toolbar.getElementsByTagName("UL"); // Get all toolgroups containers.
+		
+		for (var i = toolgroups.length - 1; i >= minToolsGroups; i--)			toolgroups[i].style.display = "none";
+		
+		if (editor.isIE) {
+			var elem = editor.get_element();
+			elem.style.height = "430px";
+ 			elem.style.minHeight = "430px";
+		}
+		
+		// Toggle Image Context Menu Items.
+		setMenuItems(editor);
+		//setContentBackgroundColor(editor);
+		removeIEParagraphs(editor);
+	}
+//--></script><!--[if IE 6]><script type="text/javascript">isie6 = true; isie6or7 = true;</script><![endif]-->
+<!--[if IE 7]><script type="text/javascript">isie7 = true; isie6or7 = true;</script><![endif]-->
+<form action="./calendar.aspx?CID=20" autocomplete="off" enctype="multipart/form-data" id="aspnetForm" method="post" name="aspnetForm" onsubmit="return headerValidationCallback();" style="display:inline;">
+<input id="__VIEWSTATE" name="__VIEWSTATE" type="hidden" value="fgf2bNwveKx/B49iZUbpe0RdYY0CRl41BXMF0+3xMa7Cm0TlY9AjH34mVQH1AkLMUUuAcKxfXBCX4z3bKTvmUCSItUs8RbQ3dMEJhkSlYrBsPDjSbZVJw2IYANLheW0UmBw3Td1cu6LSX308dwpT7rPsOc0YVA8rTqkhz+DAHtC1qFbpfgZ37G3vfxiad4osKTZZ7MSqHqqUiH1nvbRtN5xeUY9jWYntXgl3ozqC+ce45GqWQr1g5OOl1dtgfS0AatQybbn+TilqeFvVs22nzxjDhoym7B69RtCTV9pbhw8PHPdymShX20q8V0bpy2Ts4poDaVTD4HyYMc073XYjmvf4xaSFCFIM5oxNXDNK1+WBDdV6GGstcN8cqOG0REQxap3JZpvVc7vMxDPh/2uUrkiHm89o39mLD3zp54sL8nVg910Ik5wYkefgNotTATOCKzZGngz24HONLpWeH2zxoJvL/E5Siib8lKqgKrenaNKa0oIt9S77GeWGfQaIJ8HCmYI27QMSng4OL7/QsofNTpBw71Wn3590F6s6u7mPzG0dLvLpqke5JsYK116/A5z7kZ28KfZAO+K9W4fDwjCTWXHWKWmYEKHfjLfWS69dnTJupdRyYBE5QOSeXtvGtUzGzlVSa0/nD62jpyVAdA/ivHoq8oEWZbnHhuaCz8NXOvZqO6+Tlp6q7hRchRU+H8+j/k1yuojLCODqUqhPzdBQ7zPz8R4LCAq+tTM4tJVqnhoLMR992bd+oA8twaASzh2+Zj5TrumSHlrAw5Rlc7AYVmmcuyzcqaW/TL0rC+jOAJERbBU8ZLtqi3/XuGh/jMu2E8KwU97SGp4Ddy66l/ElBhdmRuFpF0pFD7D+aSnCFP+oqF+cq/dUtF5xclRJtjVLNYH2x9sMY75HTbMHqQyAtxEu8NpJmylqbAOmkpUa8wZL3tZGxh+gT2FKsYZ1oVS8CaKXoDDI01TwE13GOWnZCIekyhkh6haafLVF3iHrL1rIheXuVueeH3X6vpcIdl8hQmaA/J6pFTyJJq0zkl1urZXUhURf8k1ulqs8daT0iKlvIt4E3u52PIcbUj7pbtolJ7+lhlcC1yqxrIW9qt2ha+kVy8PFTHXmt6EFVndOL9Y19W7LYCL2CeCk5PgjEkDOqzRTvyZsfE81Ndx87YGMpnYqKPe2VG54cgZr7QZ2PBK2Vt2GdxSqm14/G9K9vSgEcGFdojikus9h8XBdy1go1xA8JF7SFJIEGGC/J+Q52bWQewgJNXsyRlprmHrhCn/sxZbiWTbC2K7kAehAud0pd1+39Y4rYaXgaE3gxzqFII7/7fcrxrnbvEv0WiV7ltMeuHcb8wOEfhG97VI2+tKp0Czx2go7IOXa76pGhwUQVrWF/3YwcQ1caI1vOvi2RILovR9b0CqstRm0WCs3k9B8z9+zh+uO9y2QlNAU6bR97EEUn/Sd6mbXsvFkIXXC7TBUpLrgJH+rOe92YYcskZa0kM/kMMOd0+5n3WbSDsfTiLRa9EUtYcaiyPZ/WzZ6hrgyZJgEu4wrHW/7/WiNzovjxm4oPiz98K6lizQByzTabmyJrc73ukO3eG1rLs7UVQ61u8DCtKSyRJfSsh3q30WiOEU71Ogn0ur4UKeStbLGb1zcuYfBeqNy91eZ+y1aJnQ/BhGKee+6TV1NN8ugujFVkvIMjDk/utKlPMorH+rIAejLjSMNKPckMprfX6nfz9CRq6Sn36IeWlodtUHgoQjCwgC448onFHIMMn/6cn4frSZk4yOu0lmOGf9+AWDGwxMlY2z3s2eWOlZouBD3EuMHPnv0l+24cmwlVgx9zjOZy/rd4Jk5f/bWb4FfsuaW473TpMYvibTDSnOomSi+781dSgfr1gPfSioPKXpl+T+gYyn5ciMwP/oUzvrK+rxg3jx+xZKaWVoyTvraWq6jsEUv/+dudmoySKLt0vzwS0thFpfuvSaJ9Q3JocfOD2mUf8Rtt4W2IjNxXaAT1jpfbln216NN0v+hI2esnbhkASwDds0EhmOYNHX/tEUtrZ9e6blvY0tiGgf6zH0mINRS6iunDeTe2LotLrR3MdDIrw5bvH6XiyQjREMItClz1J03YE6i4SrFQbnIQq7N2v810xI3W+bWPbtstL3G0MLKqnd4F9p1nrfOZE30xyDVdYd1/V8iQ4tbD5n/N/xVMJpXIIy4ObPEa3juEyxFi14F74BGhdF3fTmzlEKnzc+c0rd89HUbnuCScCntIWBQgpIPa/1StO7t1dp1YboZ/0I+h95kZNZdUxujORcFy5EJcEEtTBiYYs/iAp1lprqd793G+RGTV2+kGFOv6Nv/YCFuV9zAgQlHJjHSmXfCoQ1hVrZFVC2P5K2mvjKDo2DuLsAluDf9o80Qqcc9qkHQCo9cYzj1/2LTcyJ8N6khA8VBRvrr5Gxcba3XUf1WOXQDi1U/AI3V/AvgoyOCmvqbHOo63FP9uKB83FAoRyHqT44XMqPEDJf7hgkyTraBRwqw29b6JXLH7PRNzV+JDhmi07lAWSiWGSc+cvCUOLxACmHrn88UxVsyVbf+ManInrWvvfO5HtEqrEGjB57LinbyeLIeFYP2oAS1+SPzffWvj3kzCxJb4g7g23r8iHDhKKrcuPLMBkrWvzfehjwfxq8gkswSnJBjRqW4kHtRH3ohC92UJfqIqDsjjc8Bq3EkIbm2azuWZGPFdzYDuhsnBaEZro8K9LZovvVEHk14fnfdE8RfRL6Zk473z5L3VQIonAyyVWerMU45I+tvrgZar2533kvf30HJLnukmM9ROBiu2jBRYIM1T2zqq3Z0jpUV5p6Ws/L+pu31o+WsYzY7/JqJnDPOdvKxeTgGSlbxDMaLGJL9D8/HYnbh7cj516WVVsUKG4HStvEka2GXuZvwajUIzbKZipNO4OKqlg0ohjeceWvKtZaP61FW8KOcQj5brL9fYywfE+3FQQjZ4TGxTzVk0xw7n8SIkAedoOWV8ClQtEQSLLkVMN3oab5g6rTJtBW1ZtoSFQPOIIdMz/I/80opIOYNxGnf9+uoRQXtQavnOQCs4fNo5jNMimkYaQ+N977Y3XzZ7g+2uGR0Jr4a7yCJiUA1ZfZroNGLQsG9PTQbuPH0z/+NAw6V8+kWwGqn6nxk+Jx5r61ERwWr9nAOuz5pT0wQTD2NRhEDLwV7S5KHveQVxETw/mM1c2S5YHobZiPf/ehIIt8OiiDGSoH9rn+vDv1rKkr5vjEkyXXqWHdFx/kDtV3VfV6f">
+<script src="/ScriptResource.axd?d=9LiQfHzCayiHqXhrLu58Tc-L1jXZFfyC25IUPgN15gYaLrgKC1xWOK8O8WG5VdkaJhQMw0JpacVN23f7ad6OyExeVMC4c-yVxnrfWASwJ44lNquCWksPIb_R7XVzIGrObMzaWz4uGGSiI2xQ6XmoC4Hu1ZnWZTUArUNMEzhlLTSE2dZwxe4CNIgvzj4Az4FJKmq6qHQ6BBxh9946jnAoj0Rk0FcONwUKLO60zwaR0JThMiuZrEA6C8aMKbebg19g0_VNPA8TMw87nqkuAwdOGBcbqZ5sDegxIix5Y2_LVVuWtXc6welSL32Hcj_27Zyd_kc7_uhhcQ_muhm9698hvv1s2Hh1DO99x_i2vmI-A1uYHFYsWyldVPKgwl7heQD8iVIaBtXVug8wX1Se8xysEVopGigCNlLJQNTXnpJmoaWtpLsywvUws64V7d702GfAXbwGIv72DH2p1sxmsqeEgK3ngeE19X7oJod7XwWPfK-qF8ObNYhhMMloTwWYJ9lV2DGI4yNf7oWpbgpRUAN7zZt_aX3nY3hl8L-1klgZiokLONikePtorQYaQ8OxbHfPWmSOXJhij5VECB6xFna_CnvItUvIBg2Ah8FEAldtKdjQ8Ok7Vf8jr0bhhrHbbiFqwU484xiX-xUAIZuFg55pGc5YhrCT8Mid6FmtwwGFyga3YixWK7FFExkJjf3lbQhZ1To-f9oaUrud5p2JuL19F32MfEUU8W6psBjzGC9cVj_tBuUT3__HcdzpvQ0LrdlogK84iXbXrdczpgDBAkQmoS3MyQUS3l8cnHk75Ddq1AXoySatVSttMYkVgSs-l4jYPdZsES56sH-suhM4AEVLBQ2" type="text/javascript"></script>
+<input id="__VIEWSTATEGENERATOR" name="__VIEWSTATEGENERATOR" type="hidden" value="B66867E1"/>
+<!--for archiving purpose-->
+<input name="ysnNotifyMe" type="hidden"/>
+<input name="strPage" type="hidden"/>
+<input name="intArchMainCatID" type="hidden"/>
+<input name="intArchMainItemID" type="hidden"/>
+<script type="text/javascript">
+			Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(beginRequest);
+			Sys.WebForms.PageRequestManager.getInstance().add_pageLoaded(pageLoaded);
+		</script>
+<div id="modulecontent" name="modulecontent.aspx" style="padding-top: 0px;">
+<div id="contentarea"></div>
+<script src="/Assets/Scripts/RssBehavior.js"></script>
+<script src="/common/modules/Calendar/Calendar.js"></script>
+<script src="/Scripts/jquery.urlToLink.min.js"></script>
+<link href="/Common/Modules/Calendar/CalendarSite.css" rel="stylesheet">
+<link href="/141947727.css" rel="stylesheet" type="text/css">
+<link href="/common/modules/Calendar/print.css" media="print" rel="stylesheet" type="text/css"/>
+<div class="newCP moduleContentNew" id="CalendarContent">
+<div class="printHeader">
+</div>
+<div id="featured">
+<div class="sidebar">
+<div class="section featured">
+<h3>Featured Events</h3> <ol>
+<li>
+<a class="thumb" href="/Calendar.aspx?EID=35183&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(35183, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">
+<img alt="Sandlot Baseball flyer" src="/ImageRepository/Document?documentID=85936&amp;&amp;thumbnailSize=Thumb150X150" title="Sandlot Baseball flyer"/>
+</a>
+<h4>Sandlot Baseball</h4>
+<p>November 1, 2026				<br/>
+170 Chestnut St				</p> <a href="/Calendar.aspx?EID=35183&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(35183, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">Event Details</a>
+</li>
+<li>
+<a class="thumb" href="/Calendar.aspx?EID=33041&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(33041, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">
+<img alt="Rainbow Coffee Hour- Amherst" src="/ImageRepository/Document?documentID=80202&amp;&amp;thumbnailSize=Thumb150X150" title="Rainbow Coffee Hour- Amherst"/>
+</a>
+<h4>Rainbow Coffee Hour</h4>
+<p>November 3, 2026				<br/>
+70 Boltwood Walk				</p> <a href="/Calendar.aspx?EID=33041&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(33041, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">Event Details</a>
+</li>
+<li>
+<a class="thumb" href="/Calendar.aspx?EID=32048&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(32048, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">
+<img alt="Wednesday Market" src="/ImageRepository/Document?documentID=80154&amp;&amp;thumbnailSize=Thumb150X150" title="Wednesday Market"/>
+</a>
+<h4>Wednesday Market</h4>
+<p>November 4, 2026				<br/>
+70 Boltwood Walk				</p> <a href="/Calendar.aspx?EID=32048&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(32048, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">Event Details</a>
+</li>
+<li>
+<a class="thumb" href="/Calendar.aspx?EID=36396&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(36396, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">
+<img alt="Arts Night Plus" src="/calendar/ThumbNails/unnamed (4)_150x150_thumb.png" title="Arts Night Plus"/>
+</a>
+<h4>Arts Night Plus</h4>
+<p>November 5, 2026				<br/>
+</p> <a href="/Calendar.aspx?EID=36396&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(36396, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">Event Details</a>
+</li>
+<li>
+<a class="thumb" href="/Calendar.aspx?EID=32050&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(32050, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">
+<img alt="Wednesday Market" src="/ImageRepository/Document?documentID=80154&amp;&amp;thumbnailSize=Thumb150X150" title="Wednesday Market"/>
+</a>
+<h4>Wednesday Market</h4>
+<p>November 18, 2026				<br/>
+70 Boltwood Walk				</p> <a href="/Calendar.aspx?EID=32050&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" onclick="eventDetails(32050, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">Event Details</a>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="aboveContent" style="display: none;"></div>
+<div class="contentMain listView selfClear" id="contentDiv" style="">
+<div id="ctl00_ctl00_MainContent_ModuleContent_ctl00_contentUpdatePanelListView">
+<div class="header" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_header" style="">
+<div class="text">
+<h1>
+Calendar	  </h1>
+<span class="normal">View all calendars is the default. Choose Select a Calendar to view a specific calendar.<br/><br/>Select the arrows on either side of the current month to change the month.</span> </div>
+<div class="nav" id="subheader">
+<nav aria-label="Calendar View">
+<ul class="tabs">
+<li class="active" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_liListView">
+<a href="/calendar.aspx?view=list&amp;CID=20" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_lnkListView"><span>List</span></a>
+</li>
+<li class="" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_liWeekView">
+<a href="/calendar.aspx?view=week&amp;CID=20" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_lnkWeekView"><span>Week</span></a>
+</li>
+<li class="" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_liMonthView">
+<a href="/calendar.aspx?view=month&amp;CID=20" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_lnkMonthView"><span>Month</span></a>
+</li>
+</ul>
+</nav>
+<nav aria-label="Miscellaneous Links">
+<ul class="misc">
+<li>
+<a aria-label="Find a Facility" class="reserveFacility" href="/Facilities">
+<svg aria-hidden="true"><use href="#iconFacility"></use></svg>
+<span> Find a Facility</span>
+</a>
+</li>
+<li id="ctl00_ctl00_MainContent_ModuleContent_ctl00_liNotifyMe">
+<a aria-label="Notify Me" href="/list.aspx?Mode=Subscribe#calendar">
+<svg aria-hidden="true"><use href="#iconEmail"></use></svg>
+<span id="ctl00_ctl00_MainContent_ModuleContent_ctl00_lnkNotifyMe"> Notify Me</span></a>
+</li>
+<li id="ctl00_ctl00_MainContent_ModuleContent_ctl00_liEventSubmit">
+<a aria-label="Submit an Event" class="submitEvent" href="/" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_lnkSubmitEvent" onclick="openEditWindowCalendar(0, 0, false, 0, 'ctl00$ctl00$MainContent$ModuleContent$ctl00$contentUpdatePanel', true); return false;" onkeypress="return this.onclick();">
+<svg aria-hidden="true"><use href="#iconSubmitEvent"></use></svg>
+<span> Submit an Event</span>
+</a>
+</li>
+<li>
+<a aria-label="Print" href="/" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_lnkPrint" onclick="printView('list'); return false;">
+<svg aria-hidden="true"><use href="#iconPrint"></use></svg>
+<span> Print</span>
+</a>
+</li>
+<li id="ctl00_ctl00_MainContent_ModuleContent_ctl00_liICal">
+<a aria-label="Subscribe To ICalendar" href="/iCalendar.aspx" id="ctl00_ctl00_MainContent_ModuleContent_ctl00_lnkiCal">
+<svg aria-hidden="true"><use href="#iconSubscribeEvent"></use></svg>
+<span> Subscribe to iCalendar</span>
+</a>
+</li>
+<li id="ctl00_ctl00_MainContent_ModuleContent_ctl00_liRSS"><a aria-label="View RSS Feeds for Calendar" href="/rss.aspx#calendar" title="View RSS Feeds">
+<svg aria-hidden="true"><use href="#iconRSS"></use></svg>
+</a></li>
+</ul>
+</nav>
+<section aria-label="Calendar Module Search">
+<div class="search">
+<h2>Search Calendars by:</h2>
+<div class="inputs">
+<div class="calendarDateInput">
+<label class="calendarInputLabel" for="startDateFromAmsul">Start Date</label> <span class="date"> <input data-cp-datetimepicker='{"wrapInsideDiv": true}' id="startDateFromAmsul" maxlength="10" onkeydown="handleKeydown(event);" placeholder="Start Date" title="Start Date" type="text" value="" width="100%"/>
+</span> </div> <div class="calendarDateInput"> <label class="calendarInputLabel" for="endDateFromAmsul">End Date</label> <span class="date"> <input data-cp-datetimepicker='{"wrapInsideDiv": true}' id="endDateFromAmsul" maxlength="10" onkeydown="handleKeydown(event);" placeholder="End Date" title="End Date" type="text" value="" width="100%"/>
+</span> </div> <div class="calendarSearchInput"> <label class="calendarInputLabel" for="searchTerm">Enter Search Terms</label> <input "="" id="searchTerm" onkeydown="handleKeydown(event);" placeholder="Word or Phrase" title="Search Terms" type="text"/>
+</div> <span class="showPastEvents"><input class="pastEvents" id="showPastEvents" onclick="checkShowPastEvents(this.checked)" type="checkbox">
+<label class="moduleContentNew pastEvents" for="showPastEvents" id="showPastEventsLabel">Show Past Events</label></input></span>
+<a aria-controls="calendarSelectors" aria-expanded="false" aria-haspopup="true" class="button" data-cp-toggle="dropdown" href="#" id="a_calendar" role="button" tabindex="0"><span>Select a Calendar</span></a>
+<div aria-labelledby="a_calendar" class="calendarList" id="calendarSelectors" style="display: none;" tabindex="-1">
+<fieldset>
+<legend class="visuallyhidden">Select Calendar/Calendars to filter</legend>
+<ol>
+<li>
+<label for="allCalendars">
+<input id="allCalendars" onclick="checkAllCalendars(this.checked);" onkeypress="return this.onclick();" title="All Calendars" type="checkbox"/>
+            All Calendars
+        </label>
+</li>
+<li>
+<label for="chkCalendarID_19">
+<input id="chkCalendarID_19" name="chkCalendarID" onclick="boxChanged(this.checked);" onkeypress="return this.onclick();" title="CalendarID" type="checkbox" value="19"/>
+ Boards/Committees
+	  </label>
+</li>
+<input data-add-item-behavior="1" data-modify-item-behavior="1" name="RssBehavior.19" type="hidden"> <li>
+<label for="chkCalendarID_20">
+<input checked="checked" id="chkCalendarID_20" name="chkCalendarID" onclick="boxChanged(this.checked);" onkeypress="return this.onclick();" title="CalendarID" type="checkbox" value="20"/>
+ Community (Public)
+	  </label>
+</li>
+<input data-add-item-behavior="1" data-modify-item-behavior="1" name="RssBehavior.20" type="hidden"> <li>
+<label for="chkCalendarID_37">
+<input id="chkCalendarID_37" name="chkCalendarID" onclick="boxChanged(this.checked);" onkeypress="return this.onclick();" title="CalendarID" type="checkbox" value="37"/>
+Bangs Center Activities
+	  </label>
+</li>
+<input data-add-item-behavior="1" data-modify-item-behavior="1" name="RssBehavior.37" type="hidden"> <li>
+<label for="chkCalendarID_30">
+<input id="chkCalendarID_30" name="chkCalendarID" onclick="boxChanged(this.checked);" onkeypress="return this.onclick();" title="CalendarID" type="checkbox" value="30"/>
+Collector
+	  </label>
+</li>
+<input data-add-item-behavior="1" data-modify-item-behavior="1" name="RssBehavior.30" type="hidden"> <li>
+<label for="chkCalendarID_47">
+<input id="chkCalendarID_47" name="chkCalendarID" onclick="boxChanged(this.checked);" onkeypress="return this.onclick();" title="CalendarID" type="checkbox" value="47"/>
+Diversity, Equity, &amp; Inclusion
+	  </label>
+</li>
+<input data-add-item-behavior="1" data-modify-item-behavior="1" name="RssBehavior.47" type="hidden"> <li>
+<label for="chkCalendarID_21">
+<input id="chkCalendarID_21" name="chkCalendarID" onclick="boxChanged(this.checked);" onkeypress="return this.onclick();" title="CalendarID" type="checkbox" value="21"/>
+Recreation Calendar
+	  </label>
+</li>
+<input data-add-item-behavior="1" data-modify-item-behavior="1" name="RssBehavior.21" type="hidden"> <li>
+<label for="chkCalendarID_32">
+<input id="chkCalendarID_32" name="chkCalendarID" onclick="boxChanged(this.checked);" onkeypress="return this.onclick();" title="CalendarID" type="checkbox" value="32"/>
+Senior Services
+	  </label>
+</li>
+<input data-add-item-behavior="1" data-modify-item-behavior="1" name="RssBehavior.32" type="hidden"/></input></input></input></input></input></input></ol>
+<script type="text/javascript">	numCheckable = 7;	numChecked = 1;	document.getElementById('allCalendars').checked = (numChecked == numCheckable);</script>
+</fieldset>
+</div>
+<label class="visuallyHidden" for="searchButton">Search</label>
+<input alt="Search" class="searchButton" id="searchButton" onclick="calendarSearch();" onkeypress="this.onclick();" src="/Common/images/SearchButton.png" title="Calendar Search" type="image"/>
+</div>
+</div>
+</section>
+</div>
+</div>
+<div class="list calendarViewList">
+<div class="side">
+<div class="calendar">
+<button aria-controls="monthPopout" aria-expanded="false" aria-haspopup="true" class="calendarDropdownTrigger" data-cp-toggle="dropdown" id="calendarSelectMonth" title="Select month" type="button">November</button>
+<div class="miniPopout monthPopout" id="monthPopout" style="display:none;">
+<div class="miniPopoutTop">
+<div class="miniPopoutBtm">
+<ol>
+<li><button onclick="changeDate(2026,1, 'list','20', 'calendarSelectMonth');" type="button">January</button></li>
+<li><button onclick="changeDate(2026,2, 'list','20', 'calendarSelectMonth');" type="button">February</button></li>
+<li><button onclick="changeDate(2026,3, 'list','20', 'calendarSelectMonth');" type="button">March</button></li>
+<li><button onclick="changeDate(2026,4, 'list','20', 'calendarSelectMonth');" type="button">April</button></li>
+<li><button onclick="changeDate(2026,5, 'list','20', 'calendarSelectMonth');" type="button">May</button></li>
+<li><button onclick="changeDate(2026,6, 'list','20', 'calendarSelectMonth');" type="button">June</button></li>
+<li><button onclick="changeDate(2026,7, 'list','20', 'calendarSelectMonth');" type="button">July</button></li>
+<li><button onclick="changeDate(2026,8, 'list','20', 'calendarSelectMonth');" type="button">August</button></li>
+<li><button onclick="changeDate(2026,9, 'list','20', 'calendarSelectMonth');" type="button">September</button></li>
+<li><button onclick="changeDate(2026,10, 'list','20', 'calendarSelectMonth');" type="button">October</button></li>
+<li><span class="selectedOption">November</span></li>
+<li><button onclick="changeDate(2026,12, 'list','20', 'calendarSelectMonth');" type="button">December</button></li>
+</ol>
+</div>
+</div>
+</div>
+<button aria-label="Go to previous month" class="prevMonth" id="prevMonth" onclick="changeDate(2026,10,'list','20', 'prevMonth');" type="button"><img alt="" src="/Common/images/Calendar/MiniCalendarPrev.png"/></button>
+<button aria-label="Go to next month" class="nextMonth" id="nextMonth" onclick="changeDate(2026,12,'list','20', 'nextMonth');" type="button"><img alt="" src="/Common/images/Calendar/MiniCalendarNext.png"/></button>
+<button aria-controls="yearPopout" aria-expanded="false" aria-haspopup="listbox" class="selectYear calendarDropdownTrigger" data-cp-toggle="dropdown" id="calendarSelectYear" title="Select year" type="button">2026</button>
+<div class="miniPopout yearPopout" id="yearPopout" style="display:none;">
+<div class="miniPopoutTop">
+<div class="miniPopoutBtm">
+<ol>
+<li><button onclick="changeDate(2021,11,'list','20', 'calendarSelectYear');" type="button">2021</button></li>
+<li><button onclick="changeDate(2022,11,'list','20', 'calendarSelectYear');" type="button">2022</button></li>
+<li><button onclick="changeDate(2023,11,'list','20', 'calendarSelectYear');" type="button">2023</button></li>
+<li><button onclick="changeDate(2024,11,'list','20', 'calendarSelectYear');" type="button">2024</button></li>
+<li><button onclick="changeDate(2025,11,'list','20', 'calendarSelectYear');" type="button">2025</button></li>
+<li><span class="selectedOption">2026</span></li>
+<li><button onclick="changeDate(2027,11,'list','20', 'calendarSelectYear');" type="button">2027</button></li>
+<li><button onclick="changeDate(2028,11,'list','20', 'calendarSelectYear');" type="button">2028</button></li>
+<li><button onclick="changeDate(2029,11,'list','20', 'calendarSelectYear');" type="button">2029</button></li>
+<li><button onclick="changeDate(2030,11,'list','20', 'calendarSelectYear');" type="button">2030</button></li>
+</ol>
+</div>
+</div>
+</div>
+<!-- BEGIN CALENDAR DISPLAY ***** --> <table aria-labelledby="calendarSelectMonth" role="grid" summary="Calendar Display">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader" scope="col"><abbr title="Sunday">Su</abbr></th>
+<th role="columnheader" scope="col"><abbr title="Monday">M</abbr></th>
+<th role="columnheader" scope="col"><abbr title="Tuesday">Tu</abbr></th>
+<th role="columnheader" scope="col"><abbr title="Wednesday">W</abbr></th>
+<th role="columnheader" scope="col"><abbr title="Thursday">Th</abbr></th>
+<th role="columnheader" scope="col"><abbr title="Friday">F</abbr></th>
+<th role="columnheader" scope="col"><abbr title="Saturday">Sa</abbr></th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row"> <td aria-colindex="1" aria-rowindex="1" class="today" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=1" tabindex="0"> <time datetime="2026-11-1">1</time></a></td> <td aria-colindex="2" aria-rowindex="1" role="gridcell"><time datetime="2026-11-2">2</time></td> <td aria-colindex="3" aria-rowindex="1" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=3" tabindex="-1"> <time datetime="2026-11-3">3</time></a></td> <td aria-colindex="4" aria-rowindex="1" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=4" tabindex="-1"> <time datetime="2026-11-4">4</time></a></td> <td aria-colindex="5" aria-rowindex="1" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=5" tabindex="-1"> <time datetime="2026-11-5">5</time></a></td> <td aria-colindex="6" aria-rowindex="1" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=6" tabindex="-1"> <time datetime="2026-11-6">6</time></a></td> <td aria-colindex="7" aria-rowindex="1" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=7" tabindex="-1"> <time datetime="2026-11-7">7</time></a></td> </tr> <tr role="row"> <td aria-colindex="1" aria-rowindex="2" role="gridcell"><time datetime="2026-11-8">8</time></td> <td aria-colindex="2" aria-rowindex="2" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=9" tabindex="-1"> <time datetime="2026-11-9">9</time></a></td> <td aria-colindex="3" aria-rowindex="2" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=10" tabindex="-1"> <time datetime="2026-11-10">10</time></a></td> <td aria-colindex="4" aria-rowindex="2" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=11" tabindex="-1"> <time datetime="2026-11-11">11</time></a></td> <td aria-colindex="5" aria-rowindex="2" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=12" tabindex="-1"> <time datetime="2026-11-12">12</time></a></td> <td aria-colindex="6" aria-rowindex="2" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=13" tabindex="-1"> <time datetime="2026-11-13">13</time></a></td> <td aria-colindex="7" aria-rowindex="2" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=14" tabindex="-1"> <time datetime="2026-11-14">14</time></a></td> </tr> <tr role="row"> <td aria-colindex="1" aria-rowindex="3" role="gridcell"><time datetime="2026-11-15">15</time></td> <td aria-colindex="2" aria-rowindex="3" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=16" tabindex="-1"> <time datetime="2026-11-16">16</time></a></td> <td aria-colindex="3" aria-rowindex="3" role="gridcell"><time datetime="2026-11-17">17</time></td> <td aria-colindex="4" aria-rowindex="3" role="gridcell"><time datetime="2026-11-18">18</time></td> <td aria-colindex="5" aria-rowindex="3" role="gridcell"><time datetime="2026-11-19">19</time></td> <td aria-colindex="6" aria-rowindex="3" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=20" tabindex="-1"> <time datetime="2026-11-20">20</time></a></td> <td aria-colindex="7" aria-rowindex="3" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=21" tabindex="-1"> <time datetime="2026-11-21">21</time></a></td> </tr> <tr role="row"> <td aria-colindex="1" aria-rowindex="4" role="gridcell"><time datetime="2026-11-22">22</time></td> <td aria-colindex="2" aria-rowindex="4" role="gridcell"><time datetime="2026-11-23">23</time></td> <td aria-colindex="3" aria-rowindex="4" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=24" tabindex="-1"> <time datetime="2026-11-24">24</time></a></td> <td aria-colindex="4" aria-rowindex="4" role="gridcell"><time datetime="2026-11-25">25</time></td> <td aria-colindex="5" aria-rowindex="4" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=26" tabindex="-1"> <time datetime="2026-11-26">26</time></a></td> <td aria-colindex="6" aria-rowindex="4" role="gridcell"><a href="/calendar.aspx?view=list&amp;year=2026&amp;month=11&amp;day=27" tabindex="-1"> <time datetime="2026-11-27">27</time></a></td> <td aria-colindex="7" aria-rowindex="4" role="gridcell"><time datetime="2026-11-28">28</time></td> </tr> <tr role="row"> <td aria-colindex="1" aria-rowindex="5" role="gridcell"><time datetime="2026-11-29">29</time></td> <td aria-colindex="2" aria-rowindex="5" role="gridcell"><time datetime="2026-11-30">30</time></td> <td aria-colindex="3" aria-rowindex="5" class="not" role="gridcell"><time datetime="2026-12-1">1</time></td> <td aria-colindex="4" aria-rowindex="5" class="not" role="gridcell"><time datetime="2026-12-2">2</time></td> <td aria-colindex="5" aria-rowindex="5" class="not" role="gridcell"><time datetime="2026-12-3">3</time></td> <td aria-colindex="6" aria-rowindex="5" class="not" role="gridcell"><time datetime="2026-12-4">4</time></td> <td aria-colindex="7" aria-rowindex="5" class="not" role="gridcell"><time datetime="2026-12-5">5</time></td> </tr> </tbody>
+</table>
+<!-- END CALENDAR DISPLAY ***** --> </div>
+<nav aria-labelledby="calendar-nav-header"> <h3 class="jump" id="calendar-nav-header">Jump To Category:</h3>
+<ol id="jumpList">
+<li><a href="?CID=20"><img alt="" aria-hidden="true" src="/common/images/Calendar/calendarcoloroverlay.png" style="background:#0070c0;"/> <span> Community (Public) (31)</span></a></li>
+</ol>
+</nav> <select id="jumpSelect" style="display:none;" title="Calendar">
+<option selected="selected" value=""> - </option> <option value="?CID=20"> Community (Public) (31)</option>
+</select>
+</div>
+<div class="calendars">
+<div class="calendar" id="CID20"> <div>
+<h2 class="title"> Community (Public)</h2>
+</div> <ol>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35451&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35451" onclick="eventDetails(35451, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Open-Play Pickleball at Mill River</span></a></h3>
+
+<div class="subHeader"><div class="date">November 1, 2026, 8:00 AM - 12:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Mill River Recreation Area</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Open-Play Pickleball at Mill River</span><span class="hidden" itemprop="startDate">2026-11-01T08:00:00</span><p itemprop="description">Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!</p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Mill River Recreation Area</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">95 Montague Rd</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!</p>
+<a aria-labelledby="eventTitle_35451 calendarEvent35451" href="/Calendar.aspx?EID=35451&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35451" onclick="eventDetails(35451, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="https://www.eventbrite.com/e/soulcollage-workshop-with-sara-barroso-tickets-2002467598492?aff=oddtdtcreator" id="eventTitle_36648" onclick="eventDetails(36648, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();" target="_blank"><span>SoulCollage® Introductory Workshop</span></a></h3>
+
+<div class="subHeader"><div class="date">November 1, 2026, 1:00 PM - 3:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>The Mill District Local Art Gallery</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">SoulCollage® Introductory Workshop</span><span class="hidden" itemprop="startDate">2026-11-01T13:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>The Mill District Local Art Gallery</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">91 Cowls Lane</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36648 calendarEvent36648" href="https://www.eventbrite.com/e/soulcollage-workshop-with-sara-barroso-tickets-2002467598492?aff=oddtdtcreator" id="calendarEvent36648" onclick="eventDetails(36648, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();" target="_blank">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35183&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35183" onclick="eventDetails(35183, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Sandlot Baseball</span></a></h3>
+
+<div class="subHeader"><div class="date">November 1, 2026, 4:00 PM - 6:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Amherst Middle School Field</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Sandlot Baseball</span><span class="hidden" itemprop="startDate">2026-11-01T16:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Amherst Middle School Field</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">170 Chestnut St</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_35183 calendarEvent35183" href="/Calendar.aspx?EID=35183&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35183" onclick="eventDetails(35183, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35741&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35741" onclick="eventDetails(35741, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>State Election</span></a></h3>
+
+<div class="subHeader"><div class="date">November 3, 2026, 7:00 AM - 8:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Polling locations are open from 7:00am - 8:00pm <a href="https://www.sec.state.ma.us/WhereDoIVoteMA/WhereDoIVote/">View your polling location</a></p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">State Election</span><span class="hidden" itemprop="startDate">2026-11-03T07:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Polling locations are open from 7:00am - 8:00pm <a href="https://www.sec.state.ma.us/WhereDoIVoteMA/WhereDoIVote/">View your polling location</a></p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_35741 calendarEvent35741" href="/Calendar.aspx?EID=35741&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35741" onclick="eventDetails(35741, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35238&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35238" onclick="eventDetails(35238, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Open-Play Pickleball at Mill River</span></a></h3>
+
+<div class="subHeader"><div class="date">November 3, 2026, 8:00 AM - 12:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Mill River Recreation Area</p><p><br/></p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Open-Play Pickleball at Mill River</span><span class="hidden" itemprop="startDate">2026-11-03T08:00:00</span><p itemprop="description">Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!    </p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Mill River Recreation Area</p><p><br/></p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">95 Montague Rd</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!    </p>
+<a aria-labelledby="eventTitle_35238 calendarEvent35238" href="/Calendar.aspx?EID=35238&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35238" onclick="eventDetails(35238, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35789&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35789" onclick="eventDetails(35789, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>HR is Here for You</span></a></h3>
+
+<div class="subHeader"><div class="date">November 3, 2026, 10:00 AM - 4:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>UMass Downtown</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">HR is Here for You</span><span class="hidden" itemprop="startDate">2026-11-03T10:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>UMass Downtown</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">108 N Pleasant St</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_35789 calendarEvent35789" href="/Calendar.aspx?EID=35789&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35789" onclick="eventDetails(35789, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35726&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35726" onclick="eventDetails(35726, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Rainbow Coffee Hour</span></a></h3>
+
+<div class="subHeader"><div class="date">November 4, 2026, 9:30 AM - 11:00 AM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Amherst Senior Center<br/>Bangs Community Center</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Rainbow Coffee Hour</span><span class="hidden" itemprop="startDate">2026-11-04T09:30:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Amherst Senior Center<br/>Bangs Community Center</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">70 Boltwood Walk</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_35726 calendarEvent35726" href="/Calendar.aspx?EID=35726&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35726" onclick="eventDetails(35726, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36329&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36329" onclick="eventDetails(36329, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Talking Tech: Has Your Behavior Been Hacked? </span></a></h3>
+
+<div class="subHeader"><div class="date">November 4, 2026, 5:30 PM - 6:30 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>UMass Downtown</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Talking Tech: Has Your Behavior Been Hacked? </span><span class="hidden" itemprop="startDate">2026-11-04T17:30:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>UMass Downtown</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">108 N Pleasant St</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36329 calendarEvent36329" href="/Calendar.aspx?EID=36329&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36329" onclick="eventDetails(36329, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35239&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35239" onclick="eventDetails(35239, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Open-Play Pickleball at Mill River</span></a></h3>
+
+<div class="subHeader"><div class="date">November 5, 2026, 8:00 AM - 12:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Mill River Recreation Area</p><p><br/></p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Open-Play Pickleball at Mill River</span><span class="hidden" itemprop="startDate">2026-11-05T08:00:00</span><p itemprop="description">Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!    </p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Mill River Recreation Area</p><p><br/></p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">95 Montague Rd</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!    </p>
+<a aria-labelledby="eventTitle_35239 calendarEvent35239" href="/Calendar.aspx?EID=35239&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35239" onclick="eventDetails(35239, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36396&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36396" onclick="eventDetails(36396, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Arts Night Plus</span></a></h3>
+
+<div class="subHeader"><div class="date">November 5, 2026, 5:00 PM - 8:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Downtown Amherst</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Arts Night Plus</span><span class="hidden" itemprop="startDate">2026-11-05T17:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Downtown Amherst</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36396 calendarEvent36396" href="/Calendar.aspx?EID=36396&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36396" onclick="eventDetails(36396, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=34828&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_34828" onclick="eventDetails(34828, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Veterans Breakfast for All</span></a></h3>
+
+<div class="subHeader"><div class="date">November 6, 2026, 8:00 AM - 9:00 AM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p data-pasted="true">Large Activity Room</p><p>Bangs Community Center</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Veterans Breakfast for All</span><span class="hidden" itemprop="startDate">2026-11-06T08:00:00</span><p itemprop="description">Join the Town of Amherst for our Veterans Breakfast for All! At each breakfast, a veteran or veteran ally will tell their story regarding military service or a related topic. All are welcome.</p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p data-pasted="true">Large Activity Room</p><p>Bangs Community Center</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">70 Boltwood Walk</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Join the Town of Amherst for our Veterans Breakfast for All! At each breakfast, a veteran or veteran ally will tell their story regarding military service or a related topic. All are welcome.</p>
+<a aria-labelledby="eventTitle_34828 calendarEvent34828" href="/Calendar.aspx?EID=34828&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent34828" onclick="eventDetails(34828, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36655&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36655" onclick="eventDetails(36655, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Stranger Party </span></a></h3>
+
+<div class="subHeader"><div class="date">November 6, 2026, 7:00 PM - 10:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Email for location details!</p></div></div></div>
+<p></p>
+<a aria-labelledby="eventTitle_36655 calendarEvent36655" href="/Calendar.aspx?EID=36655&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36655" onclick="eventDetails(36655, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35066&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35066" onclick="eventDetails(35066, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Amherst Farmers Market</span></a></h3>
+
+<div class="subHeader"><div class="date">November 7, 2026, 8:00 AM - 1:30 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Amherst Town Common</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Amherst Farmers Market</span><span class="hidden" itemprop="startDate">2026-11-07T08:00:00</span><p itemprop="description">The Amherst Farmers Market is widely know as one of the best places for local food, fun, and community! Offering farm to table produce and selextions from your local growers and Valley producers. Come out for the food, music, events, and community offerings in Downtown Amherst. </p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Amherst Town Common</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">Boltwood Ave</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>The Amherst Farmers Market is widely know as one of the best places for local food, fun, and community! Offering farm to table produce and selextions from your local growers and Valley producers. Come out for the food, music, events, and community offerings in Downtown Amherst. </p>
+<a aria-labelledby="eventTitle_35066 calendarEvent35066" href="/Calendar.aspx?EID=35066&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35066" onclick="eventDetails(35066, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35452&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35452" onclick="eventDetails(35452, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Open-Play Pickleball at Mill River</span></a></h3>
+
+<div class="subHeader"><div class="date">November 7, 2026, 8:00 AM - 12:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Mill River Recreation Area</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Open-Play Pickleball at Mill River</span><span class="hidden" itemprop="startDate">2026-11-07T08:00:00</span><p itemprop="description">Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!</p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Mill River Recreation Area</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">95 Montague Rd</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!</p>
+<a aria-labelledby="eventTitle_35452 calendarEvent35452" href="/Calendar.aspx?EID=35452&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35452" onclick="eventDetails(35452, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="https://macduffie.org/" id="eventTitle_36663" onclick="eventDetails(36663, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>The MacDuffie School Open House</span></a></h3>
+
+<div class="subHeader"><div class="date">November 7, 2026, 9:30 AM - 12:30 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>The MacDuffie School</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">The MacDuffie School Open House</span><span class="hidden" itemprop="startDate">2026-11-07T09:30:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>The MacDuffie School</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">66 School St.</span><span itemprop="addressLocality">Granby</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01033</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36663 calendarEvent36663" href="https://macduffie.org/" id="calendarEvent36663" onclick="eventDetails(36663, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36290&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36290" onclick="eventDetails(36290, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Community Tennis for Kids with Autism</span></a></h3>
+
+<div class="subHeader"><div class="date">November 7, 2026, 1:00 PM - 2:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Amherst Regional Middle School</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Community Tennis for Kids with Autism</span><span class="hidden" itemprop="startDate">2026-11-07T13:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Amherst Regional Middle School</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">170 Chestnut St</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36290 calendarEvent36290" href="/Calendar.aspx?EID=36290&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36290" onclick="eventDetails(36290, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36676&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36676" onclick="eventDetails(36676, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Post Election Tabulation: November 3, 2026 State Election</span></a></h3>
+
+<div class="subHeader"><div class="date">November 9, 2026, 8:00 AM - 12:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>First Floor Meeting Room, Town Hall</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Post Election Tabulation: November 3, 2026 State Election</span><span class="hidden" itemprop="startDate">2026-11-09T08:00:00</span><p itemprop="description">Post Election Tabulation will include the following:
+All ballots received by 8:00 pm on Election Day by mail, in-person, or drop box.
+All ballots mailed within the United States that are postmarked by November 3 and received by November 6 at 5:00 pm will be hand counted during this continuous session and added to the final tally.</p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>First Floor Meeting Room, Town Hall</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">4 Boltwood Avenue</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Post Election Tabulation will include the following:
+All ballots received by 8:00 pm on Election Day by mail, in-person, or drop box.
+All ballots mailed within the United States that are postmarked by November 3 and received by November 6 at 5:00 pm will be hand counted during this continuous session and added to the final tally.</p>
+<a aria-labelledby="eventTitle_36676 calendarEvent36676" href="/Calendar.aspx?EID=36676&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36676" onclick="eventDetails(36676, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35240&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35240" onclick="eventDetails(35240, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Open-Play Pickleball at Mill River</span></a></h3>
+
+<div class="subHeader"><div class="date">November 10, 2026, 8:00 AM - 12:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Mill River Recreation Area</p><p><br/></p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Open-Play Pickleball at Mill River</span><span class="hidden" itemprop="startDate">2026-11-10T08:00:00</span><p itemprop="description">Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!    </p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Mill River Recreation Area</p><p><br/></p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">95 Montague Rd</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Drop-in to play pickleball at Mill River Recreation Area every Tuesday, Thursday, Saturday, and Sunday from 8:00 AM to 12:00 PM. Nets are available on-site to put up and play!    </p>
+<a aria-labelledby="eventTitle_35240 calendarEvent35240" href="/Calendar.aspx?EID=35240&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35240" onclick="eventDetails(35240, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36268&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36268" onclick="eventDetails(36268, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>The Translated Book Club: Transparent City</span></a></h3>
+
+<div class="subHeader"><div class="date">November 10, 2026, 6:00 PM - 8:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>UMass Downtown</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">The Translated Book Club: Transparent City</span><span class="hidden" itemprop="startDate">2026-11-10T18:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>UMass Downtown</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">108 N Pleasant St</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36268 calendarEvent36268" href="/Calendar.aspx?EID=36268&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36268" onclick="eventDetails(36268, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=34497&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_34497" onclick="eventDetails(34497, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Veterans Day (Town Offices Closed)</span></a></h3>
+
+<div class="subHeader"><div class="date">November 11, 2026, 8:00 AM - 4:30 PM</div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Veterans Day (Town Offices Closed)</span><span class="hidden" itemprop="startDate">2026-11-11T08:00:00</span><p itemprop="description">Town Offices will be closed on Wednesday, November 11 in observance of Veterans Day.</p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name">Event Location</span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Town Offices will be closed on Wednesday, November 11 in observance of Veterans Day.</p>
+<a aria-labelledby="eventTitle_34497 calendarEvent34497" href="/Calendar.aspx?EID=34497&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent34497" onclick="eventDetails(34497, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36645&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36645" onclick="eventDetails(36645, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Racial Justice Workshop: Latinx Challenges Toward Racial Justice</span></a></h3>
+
+<div class="subHeader"><div class="date">November 12, 2026, 9:00 AM - 5:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>To Be Determined</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Racial Justice Workshop: Latinx Challenges Toward Racial Justice</span><span class="hidden" itemprop="startDate">2026-11-12T09:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>To Be Determined</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="addressLocality">Springfield</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01103</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36645 calendarEvent36645" href="/Calendar.aspx?EID=36645&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36645" onclick="eventDetails(36645, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36646&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36646" onclick="eventDetails(36646, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Racial Justice Workshop: Latinx Challenges Toward Racial Justice</span></a></h3>
+
+<div class="subHeader"><div class="date">November 13, 2026, 9:00 AM - 5:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>To Be Determined</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Racial Justice Workshop: Latinx Challenges Toward Racial Justice</span><span class="hidden" itemprop="startDate">2026-11-13T09:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>To Be Determined</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="addressLocality">Springfield</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01103</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36646 calendarEvent36646" href="/Calendar.aspx?EID=36646&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36646" onclick="eventDetails(36646, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36665&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36665" onclick="eventDetails(36665, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Seniors Meet and Greet</span></a></h3>
+
+<div class="subHeader"><div class="date">November 13, 2026, 10:00 AM - 11:00 AM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>The Works Cafe</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Seniors Meet and Greet</span><span class="hidden" itemprop="startDate">2026-11-13T10:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>The Works Cafe</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">48 N Pleasant St</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36665 calendarEvent36665" href="/Calendar.aspx?EID=36665&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36665" onclick="eventDetails(36665, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35067&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35067" onclick="eventDetails(35067, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Amherst Farmers Market</span></a></h3>
+
+<div class="subHeader"><div class="date">November 14, 2026, 8:00 AM - 1:30 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Amherst Town Common</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Amherst Farmers Market</span><span class="hidden" itemprop="startDate">2026-11-14T08:00:00</span><p itemprop="description">The Amherst Farmers Market is widely know as one of the best places for local food, fun, and community! Offering farm to table produce and selextions from your local growers and Valley producers. Come out for the food, music, events, and community offerings in Downtown Amherst. </p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Amherst Town Common</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">Boltwood Ave</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>The Amherst Farmers Market is widely know as one of the best places for local food, fun, and community! Offering farm to table produce and selextions from your local growers and Valley producers. Come out for the food, music, events, and community offerings in Downtown Amherst. </p>
+<a aria-labelledby="eventTitle_35067 calendarEvent35067" href="/Calendar.aspx?EID=35067&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35067" onclick="eventDetails(35067, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35400&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35400" onclick="eventDetails(35400, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Small Business Advising at UMass Downtown</span></a></h3>
+
+<div class="subHeader"><div class="date">November 16, 2026, 10:00 AM - 4:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>UMass Downtown</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Small Business Advising at UMass Downtown</span><span class="hidden" itemprop="startDate">2026-11-16T10:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>UMass Downtown</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">108 N Pleasant St</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_35400 calendarEvent35400" href="/Calendar.aspx?EID=35400&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35400" onclick="eventDetails(35400, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=34839&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_34839" onclick="eventDetails(34839, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Veterans Breakfast for All</span></a></h3>
+
+<div class="subHeader"><div class="date">November 20, 2026, 8:00 AM - 9:00 AM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p data-pasted="true">Large Activity Room</p><p>Bangs Community Center</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Veterans Breakfast for All</span><span class="hidden" itemprop="startDate">2026-11-20T08:00:00</span><p itemprop="description">Join the Town of Amherst for our Veterans Breakfast for All! At each breakfast, a veteran or veteran ally will tell their story regarding military service or a related topic. All are welcome.</p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p data-pasted="true">Large Activity Room</p><p>Bangs Community Center</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">70 Boltwood Walk</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Join the Town of Amherst for our Veterans Breakfast for All! At each breakfast, a veteran or veteran ally will tell their story regarding military service or a related topic. All are welcome.</p>
+<a aria-labelledby="eventTitle_34839 calendarEvent34839" href="/Calendar.aspx?EID=34839&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent34839" onclick="eventDetails(34839, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35348&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35348" onclick="eventDetails(35348, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Office Hours with State Rep Mindy Domb</span></a></h3>
+
+<div class="subHeader"><div class="date">November 20, 2026, 4:00 PM - 5:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>First Floor Meeting Room, Town Hall</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Office Hours with State Rep Mindy Domb</span><span class="hidden" itemprop="startDate">2026-11-20T16:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>First Floor Meeting Room, Town Hall</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">4 Boltwood Avenue</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_35348 calendarEvent35348" href="/Calendar.aspx?EID=35348&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35348" onclick="eventDetails(35348, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36659&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36659" onclick="eventDetails(36659, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Pioneer Valley Cappella Choral Concert "Pathfinding"</span></a></h3>
+
+<div class="subHeader"><div class="date">November 20, 2026, 7:30 PM - 8:45 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Wesley Methodist Church</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Pioneer Valley Cappella Choral Concert "Pathfinding"</span><span class="hidden" itemprop="startDate">2026-11-20T19:30:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Wesley Methodist Church</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">98 N Maple Street</span><span itemprop="addressLocality">Hadley</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01035</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36659 calendarEvent36659" href="/Calendar.aspx?EID=36659&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36659" onclick="eventDetails(36659, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=35068&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_35068" onclick="eventDetails(35068, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Amherst Farmers Market</span></a></h3>
+
+<div class="subHeader"><div class="date">November 21, 2026, 8:00 AM - 1:30 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>Amherst Town Common</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Amherst Farmers Market</span><span class="hidden" itemprop="startDate">2026-11-21T08:00:00</span><p itemprop="description">The Amherst Farmers Market is widely know as one of the best places for local food, fun, and community! Offering farm to table produce and selextions from your local growers and Valley producers. Come out for the food, music, events, and community offerings in Downtown Amherst. </p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>Amherst Town Common</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">Boltwood Ave</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>The Amherst Farmers Market is widely know as one of the best places for local food, fun, and community! Offering farm to table produce and selextions from your local growers and Valley producers. Come out for the food, music, events, and community offerings in Downtown Amherst. </p>
+<a aria-labelledby="eventTitle_35068 calendarEvent35068" href="/Calendar.aspx?EID=35068&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent35068" onclick="eventDetails(35068, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=36640&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_36640" onclick="eventDetails(36640, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Book Discussion Series: An American Sunrise by Joy Harjo</span></a></h3>
+
+<div class="subHeader"><div class="date">November 24, 2026, 7:00 PM - 8:00 PM</div><div class="eventLocation fr-element fr-view">@ <div class="name"><p>UMass Downtown</p></div></div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Book Discussion Series: An American Sunrise by Joy Harjo</span><span class="hidden" itemprop="startDate">2026-11-24T19:00:00</span><p itemprop="description"></p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name"><p>UMass Downtown</p></span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="streetAddress">108 N Pleasant St</span><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p></p>
+<a aria-labelledby="eventTitle_36640 calendarEvent36640" href="/Calendar.aspx?EID=36640&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent36640" onclick="eventDetails(36640, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+<li>
+<h3> <a href="/Calendar.aspx?EID=34498&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="eventTitle_34498" onclick="eventDetails(34498, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();"><span>Thanksgiving &amp; Day After (Town Offices Closed)</span></a></h3>
+
+<div class="subHeader"><div class="date">November 26, 2026, 8:00 AM - November 27, 2026, 4:30 PM</div></div>
+<div class="hidden" itemscope="" itemtype="http://schema.org/Event"><span itemprop="name">Thanksgiving &amp; Day After (Town Offices Closed)</span><span class="hidden" itemprop="startDate">2026-11-26T08:00:00</span><p itemprop="description">Town Offices will be closed on Thursday, November 26 and Friday, November 27 in observance of Thanksgiving.</p>
+<span itemprop="location" itemscope="" itemtype="http://schema.org/Place">
+<span itemprop="name">Event Location</span><span class="hidden" itemprop="address" itemscope="" itemtype="http://schema.org/PostalAddress"><span itemprop="addressLocality">Amherst</span><span itemprop="addressRegion">MA</span><span itemprop="postalCode">01002</span></span></span></div><p>Town Offices will be closed on Thursday, November 26 and Friday, November 27 in observance of Thanksgiving.</p>
+<a aria-labelledby="eventTitle_34498 calendarEvent34498" href="/Calendar.aspx?EID=34498&amp;month=11&amp;year=2026&amp;day=1&amp;calType=0" id="calendarEvent34498" onclick="eventDetails(34498, 1, 11, 2026, 0); return false;" onkeypress="return this.onclick();">More Details</a>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div id="ctl00_ctl00_MainContent_ModuleContent_ctl00_contentUpdatePanel">
+</div>
+<!-- SVG Icon -->
+<div style="display: none;">
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+<symbol id="iconFacility" viewbox="0 0 24 24">
+<title>Facility</title>
+<path d="M5,3V21H11V17.5H13V21H19V3H5M7,5H9V7H7V5M11,5H13V7H11V5M15,5H17V7H15V5M7,9H9V11H7V9M11,9H13V11H11V9M15,9H17V11H15V9M7,13H9V15H7V13M11,13H13V15H11V13M15,13H17V15H15V13M7,17H9V19H7V17M15,17H17V19H15V17Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconSubmitEvent" viewbox="0 0 24 24">
+<title>Submit Event</title>
+<path d="M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M16.53,11.06L15.47,10L10.59,14.88L8.47,12.76L7.41,13.82L10.59,17L16.53,11.06Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconPrint" viewbox="0 0 24 24">
+<title>Print</title>
+<path d="M18,3H6V7H18M19,12A1,1 0 0,1 18,11A1,1 0 0,1 19,10A1,1 0 0,1 20,11A1,1 0 0,1 19,12M16,19H8V14H16M19,8H5A3,3 0 0,0 2,11V17H6V21H18V17H22V11A3,3 0 0,0 19,8Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconEmail" viewbox="0 0 24 24">
+<title>Email</title>
+<path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconSubscribeEvent" viewbox="0 0 24 24">
+<title>Event Subscription</title>
+<path d="M19,20V9H5V20H19M16,2H18V4H19A2,2 0 0,1 21,6V20A2,2 0 0,1 19,22H5A2,2 0 0,1 3,20V6A2,2 0 0,1 5,4H6V2H8V4H16V2M12,18.17L11.42,17.64C9.36,15.77 8,14.54 8,13.03C8,11.8 8.97,10.83 10.2,10.83C10.9,10.83 11.56,11.15 12,11.66C12.44,11.15 13.1,10.83 13.8,10.83C15.03,10.83 16,11.8 16,13.03C16,14.54 14.64,15.77 12.58,17.64L12,18.17Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconRSS" viewbox="0 0 24 24">
+<title>View RSS Feeds</title>
+<path d="M6.18,15.64A2.18,2.18 0 0,1 8.36,17.82C8.36,19 7.38,20 6.18,20C5,20 4,19 4,17.82A2.18,2.18 0 0,1 6.18,15.64M4,4.44A15.56,15.56 0 0,1 19.56,20H16.73A12.73,12.73 0 0,0 4,7.27V4.44M4,10.1A9.9,9.9 0 0,1 13.9,20H11.07A7.07,7.07 0 0,0 4,12.93V10.1Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconCalendar" viewbox="0 0 24 24">
+<title>Select on Calendar</title>
+<path d="M9,10H7V12H9V10M13,10H11V12H13V10M17,10H15V12H17V10M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M19,19H5V8H19V19Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconExpand" viewbox="0 0 24 24">
+<title>Expand</title>
+<path d="M12,18.17L8.83,15L7.42,16.41L12,21L16.59,16.41L15.17,15M12,5.83L15.17,9L16.58,7.59L12,3L7.41,7.59L8.83,9L12,5.83Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconCollapse" viewbox="0 0 24 24">
+<title>Collapse</title>
+<path d="M16.59,5.41L15.17,4L12,7.17L8.83,4L7.41,5.41L12,10M7.41,18.59L8.83,20L12,16.83L15.17,20L16.58,18.59L12,14L7.41,18.59Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconChevronPrev" viewbox="0 0 24 24">
+<title>Previous</title>
+<path d="M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconChevronNext" viewbox="0 0 24 24">
+<title>Next</title>
+<path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconChevronDown" viewbox="0 0 24 24">
+<title>Down</title>
+<path d="M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconChevronUp" viewbox="0 0 24 24">
+<title>Up</title>
+<path d="M7.41,15.41L12,10.83L16.59,15.41L18,14L12,8L6,14L7.41,15.41Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconMap" viewbox="0 0 24 24">
+<title>Map</title>
+<path d="M15.5,12C18,12 20,14 20,16.5C20,17.38 19.75,18.21 19.31,18.9L22.39,22L21,23.39L17.88,20.32C17.19,20.75 16.37,21 15.5,21C13,21 11,19 11,16.5C11,14 13,12 15.5,12M15.5,14A2.5,2.5 0 0,0 13,16.5A2.5,2.5 0 0,0 15.5,19A2.5,2.5 0 0,0 18,16.5A2.5,2.5 0 0,0 15.5,14M14,6.11L8,4V15.89L9,16.24V16.5C9,17.14 9.09,17.76 9.26,18.34L8,17.9L2.66,19.97L2.5,20A0.5,0.5 0 0,1 2,19.5V4.38C2,4.15 2.15,3.97 2.36,3.9L8,2L14,4.1L19.34,2H19.5A0.5,0.5 0 0,1 20,2.5V11.81C18.83,10.69 17.25,10 15.5,10C15,10 14.5,10.06 14,10.17V6.11Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconShare" viewbox="0 0 24 24">
+<title>Share</title>
+<path d="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M14 16V13C10.39 13 7.81 14.43 6 17C6.72 13.33 8.94 9.73 14 9V6L19 11L14 16Z" fill="currentColor"></path>
+</symbol>
+<symbol id="iconShowMore" viewbox="0 0 24 24">
+<title>Show more</title>
+<path d="M15.5,12C18,12 20,14 20,16.5C20,17.38 19.75,18.21 19.31,18.9L22.39,22L21,23.39L17.88,20.32C17.19,20.75 16.37,21 15.5,21C13,21 11,19 11,16.5C11,14 13,12 15.5,12M15.5,14A2.5,2.5 0 0,0 13,16.5A2.5,2.5 0 0,0 15.5,19A2.5,2.5 0 0,0 18,16.5A2.5,2.5 0 0,0 15.5,14M19,8H5V19H9.5C9.81,19.75 10.26,20.42 10.81,21H5C3.89,21 3,20.1 3,19V5C3,3.89 3.89,3 5,3H6V1H8V3H16V1H18V3H19A2,2 0 0,1 21,5V13.03C20.5,12.22 19.8,11.54 19,11V8Z" fill="currentColor"></path>
+</symbol>
+<svg>
+</svg></svg></div>
+<!-- SVG Icon -->
+<!-- SVG Icon Agenda -->
+<div style="display: none;">
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+<symbol id="iconAgenda" svg="" viewbox="0 0 24 24">
+<title>Agenda</title>
+<path d="M19,3H14.82C14.25,1.44 12.53,0.64 11,1.2C10.14,1.5 9.5,2.16 9.18,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3M7,7H17V5H19V19H5V5H7V7M17,11H7V9H17V11M15,15H7V13H15V15Z" fill="currentColor"></path> </symbol>
+
+<svg>
+</svg></svg></div>
+<!-- SVG Icon -->
+<div id="aboveFooter" style="display: none;"></div>
+</div>
+<input name="ShowInRssFeed" type="hidden" value="false">
+<input name="RssConfigurationEnabled" type="hidden" value="False">
+<input name="calendarView" type="hidden" value="">
+<input name="eventID" type="hidden">
+<input name="showMoreExpandedDays" type="hidden">
+<script type="text/javascript">
+	$(window).on("load", function () {
+		$('.icalDescription').urlToLink({ target: '_blank' });
+	});
+
+	var currentTextBox = null;
+	var currentDatePicker = null;
+
+	function hidePopup() {
+		return currentDatePicker && currentDatePicker.hidePopup();
+	}
+
+	//This method is called to handle the onclick and onfocus client side events for the texbox
+	function showPopup(sender, e) {
+		//this is a reference to the texbox which raised the event
+		//see the methods exposed through the $telerik static client library here - http://www.telerik.com/help/aspnet-ajax/telerik-static-client-library.html
+		var textBox = sender.tagName === "INPUT" ? sender : $telerik.getPreviousHtmlNode(sender);
+
+		// hide previous pop-up if open
+		textBox !== currentTextBox && hidePopup();
+
+		currentTextBox = textBox;
+	}
+
+	function dismissHook(e) {
+		return (e.keyCode === 27 || e.keyCode === 9) && hidePopup();
+	}
+
+	function handleKeydown(e) {
+		dismissHook(e) || searchTextHook(e);
+	}
+
+	//this handler is used to set the text of the TextBox to the value of selected from the popup
+	function dateSelected(sender, args) {
+		if (currentTextBox != null) {
+			//currentTextBox is the currently selected TextBox. Its value is set to the newly selected
+			//value of the picker
+			currentTextBox.value = args.get_newValue();
+		}
+	}
+
+	//this function is used to parse the date entered or selected by the user
+	function parseDate(sender, e) {
+		if (currentDatePicker != null) {
+			var date = currentDatePicker.get_dateInput().parseDate(sender.value);
+			var dateInput = currentDatePicker.get_dateInput();
+
+			if (date == null) {
+				date = currentDatePicker.get_selectedDate();
+			}
+
+			var formattedDate = dateInput.get_dateFormatInfo().FormatDate(date, dateInput.get_displayDateFormat());
+			sender.value = formattedDate;
+		}
+	}
+
+	function clearPostBack() {
+		Sys.WebForms.PageRequestManager.getInstance().remove_endRequest(clearPostBack);
+		$('.icalDescription').urlToLink({ target: '_blank' });
+	}
+
+	function redrawContentCalendar() {
+		Sys.WebForms.PageRequestManager.getInstance().add_endRequest(clearPostBack);
+		if (document.aspnetForm.calendarView.value == 'list' || document.aspnetForm.calendarView.value == '')
+			raiseAsyncPostbackCalendar('ctl00_ctl00_MainContent_ModuleContent_ctl00_contentUpdatePanelListView', 0, '');
+		else
+			raiseAsyncPostbackCalendar('ctl00_ctl00_MainContent_ModuleContent_ctl00_contentUpdatePanel', 0, '');
+
+		blockMenuSpawn = false;
+	}
+
+	function previousFeaturedItem(view) {
+		document.aspnetForm.calendarView.value = view;
+		raiseAsyncPostbackCalendar('featured', 0, 'drawFeaturedPrev');
+	}
+
+	function nextFeaturedItem(view) {
+		document.aspnetForm.calendarView.value = view;
+		raiseAsyncPostbackCalendar('featured', 0, 'drawFeaturedNext');
+	}
+</script>
+</input></input></input></input></input></link></link></div>
+<script type="text/javascript">order+='ModuleContent\n'</script>
+<div class="modalContainer modalContainerCP" id="ctl00_ctl00_MainContent_ctl00_liveEditPopupWindow" style="display: none;">
+<div class="modalTitleLeft" id="ctl00_liveEditTitleBar"><h3 class="modalTitle" id="ctl00_LiveEditModalTitle">Live Edit</h3><a aria-label="Close this modal" class="modalClose" href="/" id="ctl00_LiveEditCloseButton" title="Close this window"><svg id="modalIconClose" viewbox="0 0 25 25"><polygon points="18.806,6.98 18.075,6.248 12.532,11.792 6.989,6.248 6.257,6.98 11.786,12.508 6.212,18.084 6.943,18.815 12.532,13.224 18.12,18.815 18.851,18.084 13.277,12.508" style="fill:currentcolor"></polygon></svg></a></div><div class="modalContentLeft" id="ctl00_liveEditContentLeft"><div class="modalContentRight" id="ctl00_liveEditContentRight"><div class="modalContent" id="ctl00_liveEditContent"><iframe id="liveEditDialog" name="liveEditDialog" src="about:blank" style="display: none; border: none;" title="Live Edit Dialog"></iframe></div></div></div><div class="modalBottomLeft" id="ctl00_liveEditFooter"><div class="modalBottomRight" id="ctl00_liveEditfooterbar"><div class="modalBottom" id="ctl00_liveEditfooterbar1"></div></div></div>
+</div><input aria-hidden="true" disabled="disabled" id="ctl00_ctl00_MainContent_ctl00_liveEditSpawnWindow" name="ctl00$ctl00$MainContent$ctl00_liveEditSpawnWindow" style="display: none;" type="submit" value="">
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","CancelControlID":"ctl00_LiveEditCloseButton","PopupControlID":"ctl00_ctl00_MainContent_ctl00_liveEditPopupWindow","PopupDragHandleControlID":"ctl00_liveEditTitleBar","dynamicServicePath":"/calendar.aspx","id":"editItemBehavior"}, null, null, $get("ctl00_ctl00_MainContent_ctl00_liveEditSpawnWindow"));
+});
+//]]>
+</script>
+</input></input></form>
+<form action="/Search.aspx" id="aspnetSearchForm" method="get" name="aspnetSearchForm" style="display:none;">
+<input name="SearchString" type="hidden" value="">
+</input></form>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div><!-- Footer --><div class="noOverflowTS" data-cprole="structuralContainer" id="bannerContainer2TS">
+<div data-cprole="banner" id="banner2"><footer data-cprole="structuralContainer" id="footerContainerTS">
+<div class="siteWrap2"><div data-cprole="contentContainer" id="footerTS"> <div class="pageContent cpGrid cpGrid24 isLockedContainer showInMobile" data-containerid="4d3ade5e-6653-4536-898e-a4552e7d2cda" data-contentcontainerbreakpoint="50" id="cc4d3ade5e-6653-4536-898e-a4552e7d2cda">
+<div class="row outer wide"><!--
+--><div class="outer col col5 first" data-widgetcontainerid="7c47b3d6-b13f-47c6-9655-a3eb8bad5f1f" style="">
+<div class="row nest first wide">
+<div class="inner col col5 first last ide642fb9c-30ca-4933-a650-b3f8e8c63b07" data-widgetcontainerid="e642fb9c-30ca-4933-a650-b3f8e8c63b07" style="">
+<div data-widget-controller-path="/InfoAdvanced/Widget" data-widget-id="b1d8bb81-46d2-4bef-82c2-d37499e5d55b">
+<section aria-labelledby="headerb1d8bb81-46d2-4bef-82c2-d37499e5d55b" class="widget widgetInfoAdvanced skin21 widgetOptionSet5 wide" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch="matchMultiColumn" data-elementqueryunmatch="unmatchMultiColumn" data-modulewidgettype="infoAdv" id="divInfoAdvb1d8bb81-46d2-4bef-82c2-d37499e5d55b">
+<header class="widgetHeader" id="headerb1d8bb81-46d2-4bef-82c2-d37499e5d55b">
+<div class="">
+<h3>Contact Us</h3>
+</div>
+</header>
+<div class="widgetBody cpGrid cpGrid1">
+<div class="row wide">
+<div class="col col1 first last">
+<ol class="pageStyles semanticList">
+<li class="InfoAdvanced widgetItem fr-view">
+<p>Town Hall</p><p>4 Boltwood Avenue</p><p>Amherst, MA 01002</p><p>Phone: <a class="Hyperlink" href="" target="_blank" title="Call 413-259-3333 via 3CX">413-259-3333</a></p><p><a class="Hyperlink" href="mailto:info@amherstma.gov" target="_self">info@amherstma.gov</a></p>
+</li> </ol>
+</div>
+</div>
+</div>
+<div class="widgetFooter">
+</div>
+</section>
+<script type="text/javascript">
+	//Render slideshow if info advacned items contain one.
+	$(document).ready(function (e) {
+		$('#divInfoAdvb1d8bb81-46d2-4bef-82c2-d37499e5d55b .InfoAdvanced.widgetItem').each(function () {
+			renderSlideshowIfApplicable($(this));		
+		});
+	});
+</script></div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+<div class="row nest last wide">
+<div class="inner col col5 first last idfc2f0bc4-58ef-4dbd-956a-d51cf7bb6def" data-widgetcontainerid="fc2f0bc4-58ef-4dbd-956a-d51cf7bb6def" style="">
+<div data-widget-controller-path="/GraphicLinks/Widget" data-widget-id="5ed2c6ea-c377-4cd5-a853-665219f29d24">
+<div class="widget widgetGraphicLinks skin22 widgetOptionSet27 wide" data-elementqueryclasses='{"wide-narrow":"min-width:1em"}' data-elementquerymatch="matchMultiColumn" data-elementqueryunmatch="unmatchMultiColumn" data-modulewidgettype="graphicLinks" id="graphicLinkWidget5ed2c6ea-c377-4cd5-a853-665219f29d24">
+<div class="widgetHeader">
+<div class="">
+</div>
+</div>
+<div class="widgetBody cpGrid cpGrid3">
+<nav aria-labelledby="GraphicLinkHeaderText" class="widgetGraphicLinksNav">
+<div class="row autoWidths left wide">
+<!--
+--><div class="col col1 first"><ul class="semanticList"><!--
+--><li class="widgetItem GraphicLinks"><a class="widgetDesc widgetGraphicLinksLink" href="/facebook" target="_self">
+<img alt="Facebook" class="graphicButtonLink" onblur="this.src='/ImageRepository/Document?documentID=52575'" onfocus="this.src='/ImageRepository/Document?documentID=52575'" onmouseout="this.src='/ImageRepository/Document?documentID=52575'" onmouseover="this.src='/ImageRepository/Document?documentID=52575'" src="/ImageRepository/Document?documentID=52575"/>
+</a></li><!--
+--></ul></div><!-- --><div class="col col1"><ul class="semanticList"><!--
+--><li class="widgetItem GraphicLinks"><a class="widgetDesc widgetGraphicLinksLink" href="/twitter" target="_self">
+<img alt="Twitter" class="graphicButtonLink" onblur="this.src='/ImageRepository/Document?documentID=52581'" onfocus="this.src='/ImageRepository/Document?documentID=52581'" onmouseout="this.src='/ImageRepository/Document?documentID=52581'" onmouseover="this.src='/ImageRepository/Document?documentID=52581'" src="/ImageRepository/Document?documentID=52581"/>
+</a></li><!--
+--></ul></div><!-- --><div class="col col1 last"><ul class="semanticList"><!--
+--><li class="widgetItem GraphicLinks"><a class="widgetDesc widgetGraphicLinksLink" href="https://www.instagram.com/townofamherst/" target="_self">
+<img alt="Instagram" class="graphicButtonLink" onblur="this.src='/ImageRepository/Document?documentID=52576'" onfocus="this.src='/ImageRepository/Document?documentID=52576'" onmouseout="this.src='/ImageRepository/Document?documentID=52576'" onmouseover="this.src='/ImageRepository/Document?documentID=52576'" src="/ImageRepository/Document?documentID=52576"/>
+</a></li><!--
+--></ul></div><!-- -->
+</div>
+</nav>
+</div>
+<div class="widgetFooter">
+</div>
+</div>
+</div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --><div class="outer col col1" data-widgetcontainerid="dc0dfa89-8a61-4835-9f98-5598536933f9" style="">
+<div class="row nest first last wide">
+<div class="inner col col1 first last id9f30f083-8c59-4fa8-becd-97a2e1f63af8" data-widgetcontainerid="9f30f083-8c59-4fa8-becd-97a2e1f63af8" style="">
+<div class="widget widgetSpacer" id="8aa4941b-78a4-4e5f-b053-30c79ea2737d"></div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --><div class="outer col col5" data-widgetcontainerid="31519565-dc05-4440-82d8-4a0d8b2d12e8" style="">
+<div class="row nest first last wide">
+<div class="inner col col5 first last id62cb9d6f-8f4e-47e6-ba9e-e76f605f4d34" data-widgetcontainerid="62cb9d6f-8f4e-47e6-ba9e-e76f605f4d34" style="">
+<div data-widget-controller-path="/QuickLinks/Widget" data-widget-id="fabf43cd-98af-4823-9707-776e58c514f2">
+<section aria-labelledby="quickLinksHeaderfabf43cd-98af-4823-9707-776e58c514f2" class="widget widgetQuickLinks skin21 widgetOptionSet16 narrow" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch="matchMultiColumn" data-elementqueryunmatch="unmatchMultiColumn" data-modulewidgettype="quickLinks" id="widgetQuicklinkfabf43cd-98af-4823-9707-776e58c514f2">
+<header class="widgetHeader" id="quickLinksHeaderfabf43cd-98af-4823-9707-776e58c514f2">
+<div class="">
+<h3><a href="/QuickLinks.aspx?CID=29" style="">Quick Links</a></h3>
+</div>
+</header>
+<div class="widgetBody cpGrid cpGrid1">
+<div class="row narrow">
+<div class="col col1 first last">
+<ol class="semanticList">
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Stay Connected &amp; Subscribe - Resources" class="widgetDesc widgetQuickLinksLink" href="/stayconnected" rel="" target="_self">Stay Connected &amp; Subscribe</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Service Requests - Resources" class="widgetDesc widgetQuickLinksLink" href="/amherstconnect" rel="" target="_self">Service Requests</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="ePayments &amp; View Bills - Resources" class="widgetDesc widgetQuickLinksLink" href="/anytime" rel="" target="_self">ePayments &amp; View Bills</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Jobs &amp; Employment - Resources" class="widgetDesc widgetQuickLinksLink" href="/jobs" rel="" target="_self">Jobs &amp; Employment</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Open Government - Resources" class="widgetDesc widgetQuickLinksLink" href="/1356" rel="" target="_self">Open Government</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Town Staff Directory - Resources" class="widgetDesc widgetQuickLinksLink" href="/directory" rel="" target="_self">Town Staff Directory</a>
+<div class="widgetMeta"></div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="widgetFooter">
+</div>
+<div class="addItemModal hidden">
+<div class="url hidden">/QuickLinks.aspx</div>
+</div>
+</section>
+</div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --><div class="outer col col1" data-widgetcontainerid="c58037e8-f458-4fac-97ab-1649900d4dd1" style="">
+<div class="row nest first last wide">
+<div class="inner col col1 first last id34cbec8f-249b-441e-88bd-6df19cbe65c2" data-widgetcontainerid="34cbec8f-249b-441e-88bd-6df19cbe65c2" style="">
+<div class="widget widgetSpacer" id="4d0adf92-e1e3-476d-98a6-807e509b9c1a"></div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --><div class="outer col col6" data-widgetcontainerid="041bdc46-544c-4f94-b704-0de8db0ab1f7" style="">
+<div class="row nest first last wide">
+<div class="inner col col6 first last idc078e78f-2169-4ed4-912f-63457f150fdc" data-widgetcontainerid="c078e78f-2169-4ed4-912f-63457f150fdc" style="">
+<div data-widget-controller-path="/Faq/Widget" data-widget-id="e3c50519-6dcb-404b-9cd3-c6ee1db79ffa">
+<section aria-labelledby="faqHeadere3c50519-6dcb-404b-9cd3-c6ee1db79ffa" class="widget widgetFAQ skin21 widgetOptionSet14 narrow" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch="matchMultiColumn" data-elementqueryunmatch="unmatchMultiColumn" data-modulewidgettype="FAQ" id="widgetFaqe3c50519-6dcb-404b-9cd3-c6ee1db79ffa">
+<header class="widgetHeader" id="faqHeadere3c50519-6dcb-404b-9cd3-c6ee1db79ffa">
+<div class="">
+<h3><a href="/Faq.aspx?TID=33">FAQs</a></h3>
+</div>
+</header>
+<div class="widgetBody pageStyles cpGrid cpGrid1">
+<div class="row narrow">
+<link href="/Areas/FAQ/Assets/Styles/Widget.css" rel="stylesheet">
+<div class="col col1">
+<ol class="semanticList" style="columns: 1">
+<li class="widgetItem" style="position: relative">
+<a class="widgetDesc widgetFAQQuestion" href="/Faq.aspx?QID=166">What forms of payment does the Town accept?</a>
+</li>
+<li class="widgetItem" style="position: relative">
+<a class="widgetDesc widgetFAQQuestion" href="/Faq.aspx?QID=167">Where can I get more information on recycling?</a>
+</li>
+<li class="widgetItem" style="position: relative">
+<a class="widgetDesc widgetFAQQuestion" href="/Faq.aspx?QID=169">Am I registered to vote in the Town of Amherst?</a>
+</li>
+</ol>
+</div>
+</link></div>
+</div>
+<div class="widgetFooter">
+</div>
+<div class="addItemModal hidden">
+<div class="url hidden">/FAQ.aspx</div>
+</div>
+</section>
+<script>
+	function handleExpandCollapse(e) {
+		const element = e.currentTarget;
+		const answer = document.getElementById(element.getAttribute("aria-controls")).parentElement;
+		const expandArrow = element.getElementsByClassName("widgetFAQ--arrow")[0];
+		if (answer.classList.contains("hidden")) {
+			expandArrow.classList.add('widgetFAQ--arrow-expanded');
+			expandArrow.classList.remove('widgetFAQ--arrow-collapsed');
+			answer.classList.remove("hidden");
+			element.setAttribute("aria-expanded", "true");
+		} else {
+			expandArrow.classList.add('widgetFAQ--arrow-collapsed');
+			expandArrow.classList.remove('widgetFAQ--arrow-expanded');
+			answer.classList.add("hidden");
+			element.setAttribute("aria-expanded", "false");
+		}
+		e.preventDefault();
+		e.stopImmediatePropagation();
+		e.stopPropagation();
+	}
+    document.querySelectorAll(".widgetFAQ--question a").forEach(element => {
+        // When the link is clicked, expand or collapse the answer
+		element.addEventListener("click", handleExpandCollapse);
+	});
+</script>
+</div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --><div class="outer col col1" data-widgetcontainerid="957fc275-662d-4b3b-b2ca-a5a53e9046da" style="">
+<div class="row nest first last wide">
+<div class="inner col col1 first last idde4a377b-f641-4d3a-a8fd-65741eca5601" data-widgetcontainerid="de4a377b-f641-4d3a-a8fd-65741eca5601" style="">
+<div class="widget widgetSpacer" id="e4522847-fd7f-45f6-ad25-75f78eeca5f9"></div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --><div class="outer col col5 last" data-widgetcontainerid="5a0755c3-df6a-40e0-91e2-295c16f4c98f" style="">
+<div class="row nest first last wide">
+<div class="inner col col5 first last id79ea3c96-c2f9-4a2b-813a-52fa020e0df5" data-widgetcontainerid="79ea3c96-c2f9-4a2b-813a-52fa020e0df5" style="">
+<div data-widget-controller-path="/QuickLinks/Widget" data-widget-id="8275290f-6c1e-4d8f-9638-02e1df109bcb">
+<section aria-labelledby="quickLinksHeader8275290f-6c1e-4d8f-9638-02e1df109bcb" class="widget widgetQuickLinks skin21 widgetOptionSet16 narrow" data-elementqueryclasses='{"wide-narrow":"min-width:25em"}' data-elementquerymatch="matchMultiColumn" data-elementqueryunmatch="unmatchMultiColumn" data-modulewidgettype="quickLinks" id="widgetQuicklink8275290f-6c1e-4d8f-9638-02e1df109bcb">
+<header class="widgetHeader" id="quickLinksHeader8275290f-6c1e-4d8f-9638-02e1df109bcb">
+<div class="">
+<h3><a href="/QuickLinks.aspx?CID=155" style="">HelpFul Links</a></h3>
+</div>
+</header>
+<div class="widgetBody cpGrid cpGrid1">
+<div class="row narrow">
+<div class="col col1 first last">
+<ol class="semanticList">
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Home - Site Links" class="widgetDesc widgetQuickLinksLink" href="/" rel="" target="_self">Home</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Sign-In - Site Links" class="widgetDesc widgetQuickLinksLink" href="https://www.amherstma.gov/myaccount" rel="" target="_self">Sign-In</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Site Map - Site Links" class="widgetDesc widgetQuickLinksLink" href="/sitemap" rel="" target="_self">Site Map</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Accessibility - Site Links" class="widgetDesc widgetQuickLinksLink" href="/accessibility" rel="" target="_self">Accessibility</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Privacy Policy - Site Links" class="widgetDesc widgetQuickLinksLink" href="/privacy" rel="" target="_self">Privacy Policy</a>
+<div class="widgetMeta"></div>
+</li>
+<li class="widgetItem QuickLinks" style="position:relative">
+<a aria-label="Copyright Notices - Site Links" class="widgetDesc widgetQuickLinksLink" href="/copyright" rel="" target="_self">Copyright Notices</a>
+<div class="widgetMeta"></div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="widgetFooter">
+</div>
+<div class="addItemModal hidden">
+<div class="url hidden">/QuickLinks.aspx</div>
+</div>
+</section>
+</div>
+</div> <!-- inner column -->
+</div> <!-- inner row -->
+</div><!-- outer column --><!-- --></div> <!-- outer row -->
+</div>
+</div></div>
+</footer>
+<div id="banner2-24" style="display: none"></div>
+<script type="text/javascript">
+				$(window).on("load", function () {
+					$.when(window.Pages.rwdSetupComplete)
+						.done(function () {
+							renderBanner('banner2-24',
+								'banner2',
+								{"BannerOptionID":24,"ThemeID":10,"SlotName":"banner2","Name":"Default","IsDefault":true,"BannerMode":1,"SlideShowSlideTiming":"5","SlideshowTransition":0,"SlideShowTransitionTiming":"1","ImageScale":true,"ImageAlignment":1,"ImageScroll":true,"MuteSound":true,"VideoType":0,"Status":40,"SlideshowControlsPosition":0,"SlideshowControlsAlignment":0,"SlideshowBannerControlsColorScheme":0,"DisplayVideoPauseButton":false,"VideoPauseButtonAlignment":1,"VideoPauseButtonControlsAlignment":0,"VideoPauseButtonStyle":"#FFFFFF","VideoPauseButtonBackgroundStyle":"#000000","VideoPauseButtonAlignmentClass":"alignRight viewport","DisplaySlideshowPauseButton":true,"SlideshowControlsColor":"#FFFFFF","SlideshowControlsBackgroundColor":"#000000","SlideshowPauseButtonClass":"isHidden","BannerImages":[{"BannerImageID":37,"BannerOptionID":24,"FileName":"/ImageRepository/Document?documentID=52543","Height":381,"Width":2200,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":1,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null}],"BannerVideos":[],"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/"},
+								{"BannerImageID":37,"BannerOptionID":24,"FileName":"/ImageRepository/Document?documentID=52543","Height":381,"Width":2200,"StartingOn":null,"StoppingOn":null,"IsLink":false,"LinkAddress":null,"Sequence":1,"RecordStatus":0,"ModifiedBy":0,"ModifiedOn":"\/Date(-62135575200000)\/","AltText":null},
+								'/App_Themes/2020 - Simple/Images/',
+								'<img alt="" class="bannerObject" src="/ImageRepository/Document?documentID=52543" />');
+						});
+				});
+			</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<link href="/745732998.css" rel="stylesheet" type="text/css">
+<div class="cp-Splash-wrapper" id="SplashMessageWrapper">
+<div aria-describedby="editorContentDesc" aria-labelledby="cp-Splash-title" aria-modal="true" class="hidden cp-Splash cp-Splash--modal is-open" id="SplashMessage" role="dialog" tabindex="-1">
+<div class="cp-Splash-header">
+<h2 class="cp-Splash-title" id="cp-Splash-title">Loading</h2>
+<button aria-label="Close this modal" class="cp-Splash-Btn cp-Splash-close" title="Close this window">
+<svg id="iconClose" viewbox="0 0 25 25">
+<polygon points="18.806,6.98 18.075,6.248 12.532,11.792 6.989,6.248 6.257,6.98 11.786,12.508 6.212,18.084 6.943,18.815 12.532,13.224 18.12,18.815 18.851,18.084 13.277,12.508" style="fill:currentcolor"></polygon>
+</svg>
+</button>
+</div>
+<div class="cp-Splash-body">
+<div class="cp-Splash-Prose editorContent fr-view" id="editorContentDesc">
+<!-- Content from the Froala Editor will go here. -->
+				Loading
+			</div>
+</div>
+<div class="cp-Splash-footer">
+<button class="cp-Splash-Btn cp-Splash-Btn--NoShow">Do Not Show Again</button>
+<button class="cp-Splash-Btn cp-Splash-Btn--Close">Close</button>
+</div>
+</div>
+</div>
+<script src="/Assets/Scripts/APIClient.js"></script>
+<script src="/Assets/Mystique/Shared/Scripts/Moment/Moment.min.js"></script>
+<script src="/Assets/Scripts/SplashModal/SplashModalRender.js"></script>
+<script>
+
+		$(document).ready(function () {
+			var filter = {
+				targetId: '',
+				targetType: 0
+			}
+
+			new SplashModalRender().triggerRender(filter);
+		});
+</script>
+<script src="/-1442400649.js" type="text/javascript"></script>
+<!----------Google Translate (Mobile Friendly)--------->
+<style>
+  #google-translate-container {
+    float: right;
+    padding: 3px 5px 0px 0px;
+    position: fixed; 
+    bottom: 16px; 
+    right: 70px; 
+    z-index: 5;
+  }
+  
+  .goog-te-combo, .goog-te-banner *, .goog-te-ftab *, .goog-te-menu *, .goog-te-menu2 *, .goog-te-balloon * {
+    font-family: arial;
+    font-size: 10pt;
+    background-image: url("https://www.gstatic.com/images/branding/product/2x/translate_24dp.png");
+    background-position: 5px 5px;
+    background-size: 18px;
+    background-repeat: no-repeat;
+    text-indent: 16px;
+    background-color: #fff;
+    color: #000 !important;
+  }
+  
+  .goog-logo-link {
+    display: none !important;
+  }
+  
+  .goog-te-gadget {
+    color: transparent !important;
+  }
+  
+  .goog-te-gadget .goog-te-combo {
+    margin: 2px 0 !important;
+    border-radius: 15px !important;
+    }
+  
+  .goog-te-combo{
+    border: 1px solid !important;
+    border-color: #bcc9d7 #96a3b1 #96a3b1 #bcc9d7 !important;
+    border-radius: 50px !important;
+    height:31px !important;
+    padding: 0 1px 0 .25rem !important;
+                width: 156px;
+  }
+
+  #launcher-wrapper {
+    bottom: 50px !important;
+  }
+
+</style>
+<div id="google-translate-container">
+<div id="google_translate_element">
+</div>
+</div>
+<script>
+
+  function googleTranslateElementInit() {
+    var el = document.getElementById("google_translate_element");
+    if (el && el.innerHTML.trim() !== "") {
+        return;
+    }
+
+    new google.translate.TranslateElement({ pageLanguage: "en" }, "google_translate_element");
+    // begin accessibility compliance
+    $('img.goog-te-gadget-icon').attr('alt','Google Translate');
+    $('div#goog-gt-tt div.logo img').attr('alt','translate');
+    $('div#goog-gt-tt .original-text').css('text-align','left');
+    $('.goog-te-gadget-simple .goog-te-menu-value span').css('color','#000000');
+    $('.goog-te-combo').attr('aria-label','google translate languages');
+    $('svg.goog-te-spinner').attr('title','Google Translate Spinner');
+    $('.goog-te-gadget-simple .goog-te-menu-value span').css('color','#000000');
+  }
+
+  $(function() {
+    $.getScript("//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit");
+  });
+
+</script>
+<!--------------End Google Translate----------------->
+<!-- 2020 Fixed Nav Adjustment -->
+<script>
+  function getValueTS(elem, attr) {
+    const val = elem.css(attr);
+    if (val === undefined) return undefined;
+    const num = parseInt(val, 10);
+    if (num === NaN) return undefined;
+    return num;
+  }
+
+  function clampTS(number, min, max) {
+    return Math.min(Math.max(number, min), max);
+  }
+
+  function isPageEditingTS() {
+    return (
+      $("#doneEditing").length > 0 || // In live edit
+      typeof DesignCenter !== "undefined" // In theme manager
+    );
+  }
+
+  const bgColorRegexTS = /rgba\((\d+), (\d+), (\d+), (\d*\.?\d*)\)/;
+  function isTransparentTS(elem) {
+    const bg = elem.css('background-color');
+    if (typeof bg !== "string" || !bg.startsWith('rgba(')) return false;
+    const matchState = bg.match(bgColorRegexTS);
+    if (!matchState || matchState.length !== 5) return false;
+    const alpha = parseFloat(matchState[4], 10);
+    if (!(alpha >= 0 && alpha < 1)) return false;
+    return true;
+  }
+
+  function iterateLeftpads(cb) {
+    const containersTS = $("[class^='siteWrap'],[class*=' siteWrap']");
+    for (let i = 0; i < containersTS.length; i++) {
+      const containerTS = containersTS[i];
+      // Skip the body container and anything with data-skip-leftpad
+      if (
+        containerTS.id !== "bodyContainerTS" &&
+        containerTS.getAttribute('data-skip-leftpad') === null
+      ) {
+        cb(containerTS);
+      }
+    }
+  }
+
+  const anchor = $("#divToolbars");
+
+  // Outer banner padding (push banner down)
+  const outerSizingTS = $("#bannerContainerTS");
+  // Inner banner padding (push banner content down) - Transparent header OR on attaching headers
+  const innerSizingTS = $("#bannerSizingTS");
+  const bodyContainerTS = $("#bodyContainerTS");
+
+  const forceUnfixClassTS = "forceUnfixTS";
+
+  const fixedTopTS = $(".fixedTopTS");
+  const fixedBottomTS = $(".fixedBottomTS");
+  const fixedLeftTS = $(".fixedLeftTS");
+
+  var initialTopTS;
+  var topAttachTS;
+  if (fixedTopTS && fixedTopTS.length === 1) {
+    initialTopTS = getValueTS(fixedTopTS, 'top');
+    const attachment = fixedTopTS.attr('data-attach');
+    if (attachment) topAttachTS = $("#" + attachment);
+    if (!topAttachTS || topAttachTS.length !== 1) topAttachTS = undefined;
+  }
+
+  function resizeAdjustmentTS() {
+    const editing = isPageEditingTS();
+
+    // Fixed top script
+    (function () {
+      if (!fixedTopTS || fixedTopTS.length !== 1 || initialTopTS === undefined) return;
+
+      if (editing) {
+        fixedTopTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedTopTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      const topPosition = fixedTopTS.css('position');
+      if (topPosition === 'fixed') {
+        if (topAttachTS) {
+          scrollAdjustmentTS();
+        } else {
+          const anchorHeight = anchor.outerHeight() - 1;
+          fixedTopTS.css('top', anchorHeight + initialTopTS);
+        }
+      } else {
+        fixedTopTS.css('top', initialTopTS);
+      }
+
+      if (topPosition === 'fixed' || topPosition === 'absolute') {
+        // Bump the banner content down
+        if (isTransparentTS(fixedTopTS)) {
+          innerSizingTS.css('padding-top', initialTopTS + fixedTopTS.outerHeight() - 1);
+          outerSizingTS.css('padding-top', '');
+
+          try {
+            window.Pages.onResizeHandlersExecute();
+          } catch (e) { }
+        } else {
+          outerSizingTS.css('padding-top', fixedTopTS.outerHeight() - 1);
+          innerSizingTS.css('padding-top', '');
+        }
+      } else {
+        innerSizingTS.css('padding-top', '');
+        outerSizingTS.css('padding-top', '');
+      }
+    })();
+
+    // Fixed bottom script
+    (function () {
+      if (!fixedBottomTS || fixedBottomTS.length === 0) return;
+
+      // If the widget has gone narrow, force unfix
+      if (editing || fixedBottomTS.outerHeight() > 200) {
+        fixedBottomTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedBottomTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      if (fixedBottomTS.css('position') === 'fixed') {
+        bodyContainerTS.css('padding-bottom', fixedBottomTS.outerHeight());
+      } else {
+        bodyContainerTS.css('padding-bottom', '');
+      }
+    })();
+
+    // Fixed left script
+    (function () {
+      if (!fixedLeftTS || fixedLeftTS.length === 0) return;
+
+      if (editing) {
+        fixedLeftTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedLeftTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      if (fixedLeftTS.css('position') === 'fixed') {
+        const anchorHeight = anchor.outerHeight() - 1;
+        fixedLeftTS.css('top', anchorHeight);
+        const leftBoundingTS = fixedLeftTS[0].getBoundingClientRect();
+        iterateLeftpads(function (containerTS) {
+          const containerBoundingTS = containerTS.getBoundingClientRect();
+          if (containerBoundingTS.left <= leftBoundingTS.right) {
+            $(containerTS).css('padding-left', leftBoundingTS.width + 16);
+          }
+        });
+      } else {
+        fixedLeftTS.css('top', '');
+        iterateLeftpads(function (containerTS) {
+          $(containerTS).css('padding-left', '');
+        });
+      }
+    })();
+  }
+
+  function scrollAdjustmentTS() {
+    if (!fixedTopTS || fixedTopTS.length !== 1 || !topAttachTS || topAttachTS.length !== 1) return;
+    const topPosition = fixedTopTS.css('position');
+    if (topPosition === 'fixed' || topPosition === 'absolute') {
+      const anchorBounding = anchor[0].getBoundingClientRect();
+      const attachBounding = topAttachTS[0].getBoundingClientRect();
+      const scrollTop = $(window).scrollTop();
+
+      fixedTopTS.css('top', Math.max(anchorBounding.bottom - 1, attachBounding.bottom));
+    } else {
+      fixedTopTS.css('top', initialTopTS);
+    }
+  }
+
+  $(window).load(function () {
+    setTimeout(function () {
+      resizeAdjustmentTS();
+    }, 350);
+
+    $(window).scroll(function () {
+      scrollAdjustmentTS();
+    });
+
+    var adjustTimeoutTS;
+    $(window).resize(function () {
+      clearTimeout(adjustTimeoutTS);
+      adjustTimeoutTS = setTimeout(function () {
+        resizeAdjustmentTS();
+      }, 350);
+    });
+
+    $.when(window.Pages.angularToolbarComplete).done(function () {
+      resizeAdjustmentTS();
+    });
+  });
+</script>
+<!-- End Fixed Nav Adjustment -->
+<!-- Fixed Nav Adjustment -->
+<script>
+  function getValueTS(elem, attr) {
+    const val = elem.css(attr);
+    if (val === undefined) return undefined;
+    const num = parseInt(val, 10);
+    if (num === NaN) return undefined;
+    return num;
+  }
+
+  function clampTS(number, min, max) {
+    return Math.min(Math.max(number, min), max);
+  }
+
+  function isPageEditingTS() {
+    return (
+      $("#doneEditing").length > 0 || // In live edit
+      typeof DesignCenter !== "undefined" // In theme manager
+    );
+  }
+
+  const bgColorRegexTS = /rgba((d+), (d+), (d+), (d*.?d*))/;
+  function isTransparentTS(elem) {
+    const bg = elem.css('background-color');
+    if (typeof bg !== "string" || !bg.startsWith('rgba(')) return false;
+    const matchState = bg.match(bgColorRegexTS);
+    if (!matchState || matchState.length !== 5) return false;
+    const alpha = parseFloat(matchState[4], 10);
+    if (!(alpha >= 0 && alpha < 1)) return false;
+    return true;
+  }
+
+  function iterateLeftpads(cb) {
+    const containersTS = $("[class^='siteWrap'],[class*=' siteWrap']");
+    for (let i = 0; i < containersTS.length; i++) {
+      const containerTS = containersTS[i];
+      // Skip the body container and anything with data-skip-leftpad
+      if (
+        containerTS.id !== "bodyContainerTS" &&
+        containerTS.getAttribute('data-skip-leftpad') === null
+      ) {
+        cb(containerTS);
+      }
+    }
+  }
+
+  function iterateRightpads(cb) {
+    const containersTS = $("[class^='siteWrap'],[class*=' siteWrap']");
+    for (let i = 0; i < containersTS.length; i++) {
+      const containerTS = containersTS[i];
+      // Skip the body container and anything with data-skip-rightpad
+      if (
+        containerTS.id !== "bodyContainerTS" &&
+        containerTS.getAttribute('data-skip-rightpad') === null
+      ) {
+        cb(containerTS);
+      }
+    }
+  }
+
+  const anchor = $("#divToolbars");
+
+  // Outer banner padding (push banner down)
+  const outerSizingTS = $("#bannerContainerTS");
+  // Inner banner padding (push banner content down) - Transparent header OR on attaching headers
+  const innerSizingTS = $("#bannerSizingTS");
+  const bodyContainerTS = $("#bodyContainerTS");
+  const headerContainerTS = $("#headerContainerTS");
+  const forceUnfixClassTS = "forceUnfixTS";
+
+  const fixedTopTS = $(".fixedTopTS");
+  const fixedBottomTS = $(".fixedBottomTS");
+  const fixedLeftTS = $(".fixedLeftTS");
+  const fixedRightTS = $(".fixedRightTS");
+
+  var initialTopTS;
+  var topAttachTS;
+  if (fixedTopTS && fixedTopTS.length === 1) {
+    initialTopTS = getValueTS(fixedTopTS, 'top');
+    const attachment = fixedTopTS.attr('data-attach');
+    if (attachment) topAttachTS = $("#" + attachment);
+    if (!topAttachTS || topAttachTS.length !== 1) topAttachTS = undefined;
+  }
+
+  function resizeAdjustmentTS() {
+    const editing = isPageEditingTS();
+
+    // Fixed top script
+    (function () {
+      if (!fixedTopTS || fixedTopTS.length !== 1 || initialTopTS === undefined) return;
+
+      if (editing) {
+        fixedTopTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedTopTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      const topPosition = fixedTopTS.css('position');
+      if (topPosition === 'fixed') {
+        if (topAttachTS) {
+          scrollAdjustmentTS();
+        } else {
+          const anchorHeight = anchor.outerHeight() - 1;
+          fixedTopTS.css('top', anchorHeight + initialTopTS);
+        }
+      } else {
+        fixedTopTS.css('top', initialTopTS);
+      }
+
+      if (topPosition === 'fixed' || topPosition === 'absolute') {
+        // Bump the banner content down
+        if (isTransparentTS(fixedTopTS)) {
+          innerSizingTS.css('padding-top', initialTopTS + fixedTopTS.outerHeight() - 1);
+          outerSizingTS.css('padding-top', '');
+
+          try {
+            window.Pages.onResizeHandlersExecute();
+          } catch (e) { }
+        } else {
+          outerSizingTS.css('padding-top', fixedTopTS.outerHeight() - 1);
+          innerSizingTS.css('padding-top', '');
+        }
+      } else {
+        innerSizingTS.css('padding-top', '');
+        outerSizingTS.css('padding-top', '');
+      }
+    })();
+
+    // Fixed bottom script
+    (function () {
+      if (!fixedBottomTS || fixedBottomTS.length === 0) return;
+
+      // If the widget has gone narrow, force unfix
+      if (editing || fixedBottomTS.outerHeight() > 200) {
+        fixedBottomTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedBottomTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      if (fixedBottomTS.css('position') === 'fixed') {
+        bodyContainerTS.css('padding-bottom', fixedBottomTS.outerHeight());
+      } else {
+        bodyContainerTS.css('padding-bottom', '');
+      }
+    })();
+
+    // Fixed left script
+    (function () {
+      if (!fixedLeftTS || fixedLeftTS.length === 0) return;
+
+      if (editing) {
+        fixedLeftTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedLeftTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      if (fixedLeftTS.css('position') === 'fixed') {
+        const anchorHeight = anchor.outerHeight() - 1;
+        const headerHeight = headerContainerTS.outerHeight() - 1;
+        fixedLeftTS.css('top', anchorHeight + headerHeight + 100);
+        const leftBoundingTS = fixedLeftTS[0].getBoundingClientRect();
+        iterateLeftpads(function (containerTS) {
+          const containerBoundingTS = containerTS.getBoundingClientRect();
+          if (containerBoundingTS.left <= leftBoundingTS.right) {
+            $(containerTS).css('padding-left', leftBoundingTS.width + 16);
+          }
+        });
+      } else {
+        fixedLeftTS.css('top', '');
+        iterateLeftpads(function (containerTS) {
+          $(containerTS).css('padding-left', '');
+        });
+      }
+    })();
+
+    // Fixed right script
+    (function () {
+      if (!fixedRightTS || fixedRightTS.length === 0) return;
+
+      if (editing) {
+        fixedRightTS[0].classList.add(forceUnfixClassTS);
+      } else {
+        fixedRightTS[0].classList.remove(forceUnfixClassTS);
+      }
+
+      if (fixedRightTS.css('position') === 'fixed') {
+        const anchorHeight = anchor.outerHeight() - 1;
+        const headerHeight = headerContainerTS.outerHeight() - 1;
+        fixedRightTS.css('top', anchorHeight + headerHeight + 100);
+        const rightBoundingTS = fixedRightTS[0].getBoundingClientRect();
+        iterateRightpads(function (containerTS) {
+          const containerBoundingTS = containerTS.getBoundingClientRect();
+          if (containerBoundingTS.right >= rightBoundingTS.left) {
+            $(containerTS).css('padding-right', rightBoundingTS.width + 16);
+          }
+        });
+      } else {
+        fixedRightTS.css('top', '');
+        iterateRightpads(function (containerTS) {
+          $(containerTS).css('padding-right', '');
+        });
+      }
+    })();
+  }
+
+  function scrollAdjustmentTS() {
+    if (!fixedTopTS || fixedTopTS.length !== 1 || !topAttachTS || topAttachTS.length !== 1) return;
+    const topPosition = fixedTopTS.css('position');
+    if (topPosition === 'fixed' || topPosition === 'absolute') {
+      const anchorBounding = anchor[0].getBoundingClientRect();
+      const attachBounding = topAttachTS[0].getBoundingClientRect();
+      const scrollTop = $(window).scrollTop();
+
+      fixedTopTS.css('top', Math.max(anchorBounding.bottom - 1, attachBounding.bottom));
+    } else {
+      fixedTopTS.css('top', initialTopTS);
+    }
+  }
+
+  $(window).load(function () {
+    setTimeout(function () {
+      resizeAdjustmentTS();
+    }, 350);
+
+    $(window).scroll(function () {
+      scrollAdjustmentTS();
+    });
+
+    var adjustTimeoutTS;
+    $(window).resize(function () {
+      clearTimeout(adjustTimeoutTS);
+      adjustTimeoutTS = setTimeout(function () {
+        resizeAdjustmentTS();
+      }, 350);
+    });
+
+    $.when(window.Pages.angularToolbarComplete).done(function () {
+      resizeAdjustmentTS();
+    });
+  });
+</script>
+<!-- End Fixed Nav Adjustment -->
+<!-- Move banner to outer wrap -->
+<script>
+  function moveBannerToOuterWrap() {
+    if ($(".fixedBannerTS #bannerDivbanner2").length) {
+      $(".fixedBannerTS #bannerDivbanner2").appendTo("#outer-wrap");
+    } else {
+      setTimeout(function () {
+        moveBannerToOuterWrap();
+      }, 500);
+    }
+  }
+
+  moveBannerToOuterWrap();
+</script><!-- AudioEye --> <script type="text/javascript">!function(){var b=function(){window.__AudioEyeSiteHash="06bd9af5c38574abcfd2161849346505";var a=document.createElement("script");a.src="https://wsmcdn.audioeye.com/aem.js";a.type="text/javascript";a.setAttribute("async","");document.getElementsByTagName("body")[0].appendChild(a)};"complete"!==document.readyState?window.addEventListener?window.addEventListener("load",b):window.attachEvent&&window.attachEvent("onload",b):b()}();</script> <!-- End AudioEye -->
+<script type="text/javascript">
+        $(function () {
+            document.cookie = "responsiveGhost=0; path=/";
+        });
+        $(window).on("load", function () {
+            $('body').addClass('doneLoading').removeClass('hideContent');
+
+            if ($('#404Content').length > 0)
+                $('div#bodyWrapper').css('padding', '0px');
+        });
+    </script>
+<noscript>
+<style>
+            body.hideContent {
+                opacity: 1 !important;
+            }
+        </style>
+</noscript>
+<div style="display: none;">
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+<symbol id="iconArrow--left" viewbox="0 0 25 25">
+<title>Arrow Left</title>
+<polygon points="18.044,25 19.498,23.545 8.409,12.454 19.408,1.455 17.954,0 5.502,12.452" style="fill:currentcolor"></polygon>
+</symbol>
+<symbol id="iconArrow--right" viewbox="0 0 25 25">
+<title>Arrow Right</title>
+<polygon points="6.957,0 5.502,1.455 16.591,12.546 5.592,23.545 7.047,25 19.498,12.548" style="fill:currentcolor"></polygon>
+</symbol>
+</svg>
+</div>
+<script type="text/javascript">loadCSS('//fonts.googleapis.com/css?family=Arsenal:700,700italic,italic,regular|Lato:300,700,regular|Lora:500,500italic,600,600italic,700,700italic,italic,regular|Montserrat:500,500italic,600,600italic,700,700italic,800,800italic,900,900italic,italic,regular|Roboto:500,600,700,regular|Roboto+Condensed:600,700,regular|');</script>
+<div class="hidden activeWidgetSkinComponentsOnPageJson">[]</div>
+<div style="display: none;">
+<svg style="display: none;" xmlns="http://www.w3.org/2000/svg">
+<symbol id="iconSlideshowArrowLeft" viewbox="0 0 22.68 40">
+<title>Slideshow Left Arrow</title>
+<g>
+<path d="M20,40a2.67,2.67,0,0,1-1.9-.79L.79,21.9a2.68,2.68,0,0,1,0-3.79L18.1.79a2.68,2.68,0,1,1,3.79,3.79L6.47,20,21.89,35.42A2.68,2.68,0,0,1,20,40Z" style="fill:currentcolor;"></path>
+</g>
+</symbol>
+<symbol id="iconSlideshowArrowRight" viewbox="0 0 22.68 40">
+<title>Slideshow Right Arrow</title>
+<g>
+<path d="M2.68,0a2.67,2.67,0,0,1,1.9.79L21.89,18.1a2.68,2.68,0,0,1,0,3.79L4.58,39.21A2.68,2.68,0,0,1,.79,35.42L16.21,20,.79,4.58A2.68,2.68,0,0,1,2.68,0Z" style="fill:currentcolor;"></path>
+</g>
+</symbol>
+</svg>
+</div>
+<div id="root-picker-outlet"></div>
+</link></input></body>
+</html>

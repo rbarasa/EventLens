@@ -5,7 +5,8 @@ import re
 from bs4 import Tag
 
 from event import blank, cleaned, put, absolute
-from datetime_parser import get_event_times, parse_date, DATE_PATTERN
+from datetime_parser import get_event_times, parse_date, DATE_PATTERN, parse_time_text, split_schema_datetime
+from urllib.parse import urljoin, urlsplit
 
 
 CONTAINERS = (
@@ -63,32 +64,49 @@ def extract_container(node, base):
     for field, selectors in SELECTORS.items():
         put(event, field, get_text(node, selectors), "html")
 
-    dates = node.select("time.event-date")
-
-    if not dates:
-        dates = node.select('[itemprop="startDate"], time[datetime]')
+    dates = node.select(
+        "time.event-date, "
+        '[itemprop="startDate"], '
+        "time[datetime]"
+    )
 
     if dates:
-        put(
-            event,
-            "start_date",
+        raw_start = (
             dates[0].get("datetime")
             or dates[0].get("content")
-            or dates[0].get_text(),
-            "html"
+            or dates[0].get_text(" ", strip=True)
         )
 
+        start_date, start_time = split_schema_datetime(raw_start)
+
+        put(event, "start_date", start_date, "html")
+        put(event, "start_time", start_time, "html")
+
         if len(dates) > 1:
-            put(
-                event,
-                "end_date",
+            raw_end = (
                 dates[1].get("datetime")
                 or dates[1].get("content")
-                or dates[1].get_text(),
-                "html"
+                or dates[1].get_text(" ", strip=True)
             )
 
-    start_time, end_time = get_event_times(node)
+            end_date, end_time = split_schema_datetime(raw_end)
+
+            put(event, "end_date", end_date, "html")
+            put(event, "end_time", end_time, "html")
+
+    # Use the enclosing event card when available.
+    card = node.find_parent("li") or node
+
+    # Prefer the visible event schedule.
+    schedule = card.select_one(".subHeader .date")
+
+    if schedule:
+        start_time, end_time = parse_time_text(
+            schedule.get_text(" ", strip=True)
+        )
+    else:
+        start_time, end_time = get_event_times(node)
+
     put(event, "start_time", start_time, "html")
     put(event, "end_time", end_time, "html")
 
@@ -97,6 +115,32 @@ def extract_container(node, base):
         ".event-title a[href], "
         "h1 a[href], h2 a[href], h3 a[href]"
     )
+
+    # Event links may be siblings of nested metadata.
+    if anchor is None:
+        parent = node.find_parent("li")
+
+        if parent:
+            # Avoid associating a link with multiple events.
+            event_nodes = parent.select('[itemtype$="/Event"]')
+
+            if len(event_nodes) == 1:
+                candidates = parent.select("a[href]")
+
+                detail_links = [
+                    link for link in candidates
+                    if any(
+                        phrase in link.get_text(" ", strip=True).lower()
+                        for phrase in (
+                            "more details",
+                            "event details",
+                            "view details"
+                        )
+                    )
+                ]
+
+                if len(detail_links) == 1:
+                    anchor = detail_links[0]
 
     if anchor:
         put(
@@ -347,3 +391,87 @@ def extract_generic(soup, base, max_candidates=400):
 
     # Require at least two matches for generalized discovery.
     return list(unique.values()) if len(unique) >= 2 else []
+
+def extract_fragment_events(soup, base):
+    """Extract event cards with dates encoded in their URL fragments."""
+
+    events = []
+
+    for anchor in soup.select("a[href]"):
+        href = anchor.get("href", "")
+        fragment = urlsplit(href).fragment
+
+        match = re.search(
+            r"(\d{4}-\d{2}-\d{2}T\d{2}(?::\d{2})?)",
+            fragment
+        )
+
+        if not match:
+            continue
+
+        title_node = anchor.select_one(
+            ".csName, .csOneLine, "
+            "[itemprop='name'], h2, h3"
+        )
+
+        if not title_node:
+            continue
+
+        title = title_node.get_text(" ", strip=True)
+
+        if not title:
+            continue
+
+        timestamp = match.group(1)
+
+        # Support timestamps such as 2026-11-08T19
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}", timestamp):
+            timestamp += ":00"
+
+        start_date, start_time = split_schema_datetime(timestamp)
+
+        event = blank()
+
+        put(event, "title", title, "fragment_html")
+        put(event, "start_date", start_date, "fragment_html")
+        put(event, "start_time", start_time, "fragment_html")
+        put(event, "event_url", urljoin(base, href), "fragment_html")
+
+        # Main event listing location.
+        location = anchor.select_one(".cityVenue")
+
+        if location:
+            spans = location.find_all("span", recursive=False)
+
+            parts = [
+                span.get_text(" ", strip=True)
+                for span in spans
+                if span.get_text(" ", strip=True) != "|"
+            ]
+
+            if parts:
+                put(event, "venue", parts[0], "fragment_html")
+
+            if len(parts) > 1:
+                put(event, "city", parts[1], "fragment_html")
+
+        # Featured event location.
+        else:
+            detail = anchor.select_one(".csDetail")
+
+            if detail:
+                children = detail.find_all("div", recursive=False)
+
+                for child in children:
+                    if child.select_one(".csName"):
+                        continue
+
+                    venue = child.get_text(" ", strip=True)
+
+                    if venue:
+                        put(event, "venue", venue, "fragment_html")
+                        break
+
+        events.append(event)
+
+    return events

@@ -6,8 +6,8 @@ import requests
 from bs4 import BeautifulSoup
 
 from event import blank, put, combine, merge_records
-from schema import extract_json_ld
-from html_parser import extract_html, extract_generic, extract_container
+from schema import extract_json_ld, extract_embedded_datetimes
+from html_parser import extract_html, extract_generic, extract_container, extract_fragment_events
 from datetime_parser import extract_html_time_range, extract_times_from_element
 
 LOG = logging.getLogger("eventlens")
@@ -100,41 +100,164 @@ def detail_data(soup, base):
         combine(event, extract_container(main, base))
     # Extract time ranges from HTML when JSON LD is incomplete.
     html_times = extract_html_time_range(soup)
-
     for field, value in html_times.items():
         put(event, field, value, "detail_html")
+        
+    embedded_times = extract_embedded_datetimes(soup, base)
+    for field, value in embedded_times.items():
+        put(event, field, value, "embedded_json")
+
     return event
+
+def render_detail(page, url, timeout=15000):
+    """Render an event detail page."""
+
+    page.goto(
+        url,
+        wait_until="domcontentloaded",
+        timeout=timeout
+    )
+
+    # Wait briefly for the JavaScript application.
+    try:
+        page.locator(
+            ".csDetail, [itemtype*='Event'], "
+            "[itemprop='description']"
+        ).first.wait_for(
+            state="visible",
+            timeout=3000
+        )
+    except Exception:
+        pass
+
+    return BeautifulSoup(page.content(), "html.parser")
 
 def extract_page(soup, base, session=None, enrich=False, max_details=30, delay=0.25):
     structured = extract_json_ld(soup, base)
     known_html = extract_html(soup, base)
     generic = extract_generic(soup, base) if not known_html and not structured else []
-    LOG.info("Extraction: %d structured, %d known HTML, %d generic DOM", len(structured), len(known_html), len(generic))
+    if not structured and not known_html and not generic:
+        generic = extract_fragment_events(soup, base)
     records = merge_records(structured, known_html, generic)
     records = enrich_listing_times(soup, base, records)
     if not records:
         LOG.warning("No recognizable events. The page may be a homepage, script rendered, blocked, or use an unsupported layout.")
+    
     if enrich and session:
-        count = 0
-        for event in records:
-            missing = any(event[key] is None for key in ("venue", "street_address", "description", "start_time", "end_time"))
-            detail_url = event["event_url"]
-            if not (missing and detail_url and count < max_details):
-                continue
-            # Only follow URLs on the same site, to avoid fetching arbitrary third-party pages.
-            if urlparse(detail_url).hostname != urlparse(base).hostname:
-                continue
-            count += 1
-            try:
-                # Fetch the individual event page
-                detail_soup = fetch(session, detail_url)
-                
-                # Extract and combine event details
-                details = detail_data(detail_soup, detail_url)
-                combine(event, details)
+        from playwright.sync_api import sync_playwright
 
-            except requests.RequestException as exc:
-                LOG.warning("Detail request failed %s: %s", detail_url, exc)
-            if delay:
-                time.sleep(delay)
+        count = 0
+        playwright = None
+        browser = None
+        browser_page = None
+
+        try:
+            for event in records:
+                missing = any(
+                    event.get(field) is None
+                    for field in (
+                        "description",
+                        "start_time",
+                        "end_time",
+                        "street_address"
+                    )
+                )
+
+                detail_url = event.get("event_url")
+
+                if not (
+                    missing
+                    and detail_url
+                    and count < max_details
+                ):
+                    continue
+
+                # Keep enrichment restricted to the original website.
+                if urlparse(detail_url).hostname != urlparse(base).hostname:
+                    continue
+
+                count += 1
+
+                try:
+                    # JavaScript routes require browser rendering.
+                    fragment = urlsplit(detail_url).fragment
+                    needs_browser = fragment.startswith("!/")
+
+                    if needs_browser:
+                        # Launch only when the first browser detail is needed.
+                        if browser is None:
+                            playwright = sync_playwright().start()
+                            browser = playwright.chromium.launch(
+                                headless=True
+                            )
+                            browser_page = browser.new_page()
+
+                        detail_soup = render_detail(
+                            browser_page,
+                            detail_url
+                        )
+
+                    else:
+                        # Preserve the existing HTTP extraction path.
+                        detail_soup = fetch(session, detail_url)
+
+                    details = detail_data(detail_soup, detail_url)
+
+                    combine(event, details)
+
+                    # Prefer more complete detail descriptions.
+                    new_description = details.get("description")
+                    current_description = event.get("description")
+
+                    if (
+                        new_description
+                        and (
+                            not current_description
+                            or len(new_description) > len(current_description)
+                        )
+                    ):
+                        event["description"] = new_description
+                        event["field_sources"]["description"] = (
+                            details.get("field_sources", {})
+                            .get("description", "detail_page")
+                        )
+
+                except Exception as exc:
+                    LOG.warning(
+                        "Detail enrichment failed for %s: %s",
+                        detail_url,
+                        exc
+                    )
+
+                if delay:
+                    time.sleep(delay)
+
+        finally:
+            if browser is not None:
+                browser.close()
+
+            if playwright is not None:
+                playwright.stop()
+
     return records
+
+def fetch_rendered(url, timeout=30000):
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+
+        try:
+            page = browser.new_page()
+            page.goto(
+                url,
+                wait_until="domcontentloaded",
+                timeout=timeout
+            )
+
+            page.wait_for_timeout(5000)
+            
+            return BeautifulSoup(page.content(), "html.parser")
+
+        finally:
+            browser.close()

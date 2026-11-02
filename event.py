@@ -2,6 +2,7 @@
 import re
 from html import unescape
 from urllib.parse import urljoin, urlparse, urldefrag
+from bs4 import BeautifulSoup
 
 FIELDS = ("title", "description", "start_date", "end_date", "start_time", "end_time",
           "venue", "street_address", "city", "state", "postal_code", "latitude",
@@ -29,6 +30,32 @@ def put(event, key, value, source):
         return
     if key in ("event_url", "image_url"):
         value = value.strip() if isinstance(value, str) else value
+    elif key == "description" and isinstance(value, str):
+        if "<" in value and ">" in value:
+            soup = BeautifulSoup(value, "html.parser")
+
+            # Remove scripts and styles
+            for tag in soup(["script", "style"]):
+                tag.decompose()
+
+            # Preserve paragraph and line boundaries
+            for tag in soup.select("br, p, div, li"):
+                if tag.name == "br":
+                    tag.replace_with("\n")
+                else:
+                    tag.append("\n")
+
+            value = soup.get_text(separator=" ", strip=False)
+
+        # Add a period where a line ends without punctuation
+        value = re.sub(
+            r"([^\s.!?;:])\s*\n\s*",
+            r"\1. ",
+            value
+        )
+
+        # Remove remaining newlines and excessive whitespace
+        value = cleaned(value)
     else:
         value = cleaned(value)
     if value is not None and event[key] is None:
@@ -76,3 +103,76 @@ def merge_records(*groups):
                 continue
         result.append(event)
     return result
+
+def format_address(event):
+    """Format an address without repeating existing location components."""
+
+    street = cleaned(event.get("street_address"))
+    city = cleaned(event.get("city"))
+    state = cleaned(event.get("state"))
+    postal = cleaned(event.get("postal_code"))
+
+    if not street:
+        return ", ".join(
+            part for part in (city, state, postal) if part
+        ) or None
+
+    address = street
+
+    # Remove an already duplicated city and state suffix.
+    if city and state:
+        suffix = rf",\s*{re.escape(city)},\s*{re.escape(state)}\s*$"
+
+        match = re.search(suffix, address, flags=re.IGNORECASE)
+
+        if match:
+            prefix = address[:match.start()]
+
+            has_city = re.search(
+                rf"(?<!\w){re.escape(city)}(?!\w)",
+                prefix,
+                flags=re.IGNORECASE
+            )
+
+            has_state = re.search(
+                rf"(?<!\w){re.escape(state)}(?!\w)",
+                prefix,
+                flags=re.IGNORECASE
+            )
+
+            if has_city and has_state:
+                address = prefix
+
+    # Add only missing location components.
+    for component in (city, state, postal):
+        if not component:
+            continue
+
+        pattern = rf"(?<!\w){re.escape(component)}(?!\w)"
+
+        if not re.search(pattern, address, flags=re.IGNORECASE):
+            address += f", {component}"
+
+    return address
+
+def format_event(event):
+    """Return only the fields needed for the final JSON output."""
+
+    # Use the venue as a fallback when no street address is available.
+    address_data = event.copy()
+
+    if not address_data.get("street_address"):
+        address_data["street_address"] = address_data.get("venue")
+
+    address = format_address(address_data)
+
+    return {
+        "title": event.get("title"),
+        "description": event.get("description"),
+        "start_date": event.get("start_date"),
+        "end_date": event.get("end_date"),
+        "start_time": event.get("start_time"),
+        "end_time": event.get("end_time"),
+        "address": address or None,
+        "event_url": event.get("event_url")
+    }

@@ -67,3 +67,46 @@ def extract_json_ld(soup, base):
             if "Event" in types(node):
                 results.append(event_from_schema(node, base))
     return results
+
+def extract_embedded_datetimes(soup, expected_url=None):
+    """Find explicit event timestamps in embedded application data."""
+    import re
+
+    html = str(soup)
+
+    pattern = re.compile(
+        r'"startDate"\s*:\s*"([^"]+)"'
+        r'.{0,1500}?'
+        r'"endDate"\s*:\s*"([^"]+)"',
+        re.DOTALL
+    )
+
+    candidates = []
+
+    for match in pattern.finditer(html):
+        start_date, start_time = split_schema_datetime(match.group(1))
+        end_date, end_time = split_schema_datetime(match.group(2))
+
+        if start_time and end_time:
+            candidates.append({
+                "start_date": start_date,
+                "start_time": start_time,
+                "end_date": end_date,
+                "end_time": end_time
+            })
+
+    # Multiple distinct schedules are ambiguous.
+    unique = {
+        (
+            item["start_date"],
+            item["start_time"],
+            item["end_date"],
+            item["end_time"]
+        )
+        for item in candidates
+    }
+
+    if len(unique) != 1:
+        return {}
+
+    return candidates[0]

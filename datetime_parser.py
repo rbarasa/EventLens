@@ -36,20 +36,26 @@ def normalize_time(value):
     ).lstrip("0")
 
 
-def split_schema_datetime(value):
-    """Separate ISO dates and timestamps without inventing times."""
+def split_schema_datetime(value, timezone=None):
+    """Parse an ISO timestamp and convert it to the requested timezone."""
+
     if not isinstance(value, str) or not value.strip():
         return value, None
 
     value = value.strip()
 
     try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(
+            value.replace("Z", "+00:00")
+        )
     except ValueError:
         return value, None
 
     if "T" not in value and " " not in value:
         return parsed.date().isoformat(), None
+
+    if parsed.tzinfo is not None:
+        parsed = parsed.astimezone(timezone)
 
     return (
         parsed.date().isoformat(),
@@ -77,6 +83,30 @@ def parse_time_text(text):
 
     return None, None
 
+def parse_schedule_text(text):
+    """Extract a schedule with dates separating the start and end times."""
+    text = " ".join(text.split())
+
+    # Handle ordinary ranges first.
+    start, end = parse_time_text(text)
+
+    if start and end:
+        return start, end
+
+    # Some pages repeat the date between the two clock times.
+    matches = SINGLE_TIME.findall(text)
+
+    if len(matches) == 2:
+        return (
+            normalize_time(matches[0]),
+            normalize_time(matches[1])
+        )
+
+    if len(matches) == 1:
+        return normalize_time(matches[0]), None
+
+    return None, None
+
 
 def extract_times_from_element(node):
     """Extract times from text within an event element."""
@@ -95,27 +125,29 @@ def extract_times_from_element(node):
 
 
 def get_event_times(node):
-    """Read semantic event times and common time metadata."""
-    tags = node.select(
-        "time.event-time-localized, "
-        ".event-time-localized-start, .event-time-localized-end, "
-        "[itemprop='startTime'], [itemprop='endTime']"
+    """Extract event times only from schedule-related HTML."""
+
+    # Existing semantic time elements
+    start_tag = node.select_one(
+        ".event-time-localized-start, [itemprop='startTime']"
+    )
+    end_tag = node.select_one(
+        ".event-time-localized-end, [itemprop='endTime']"
     )
 
-    values = []
+    if start_tag:
+        start = start_tag.get("content") or start_tag.get_text(" ", strip=True)
+        end = (
+            end_tag.get("content") or end_tag.get_text(" ", strip=True)
+            if end_tag else None
+        )
+        return start, end
 
-    for tag in tags:
-        value = tag.get("content") or tag.get_text(" ", strip=True)
-
-        if value and value not in values:
-            values.append(value)
-
-    if values:
-        return values[0], values[1] if len(values) > 1 else None
-
+    # Explicit schedule containers
     for tag in node.select(
-        ".eventlist-meta-time, .event-time, .event-times, "
-        "[class*='time-range']"
+        ".date, .event-date, "
+        ".eventlist-meta-time, .event-time, "
+        ".event-times, [class*='time-range']"
     ):
         start, end = parse_time_text(
             tag.get_text(" ", strip=True)
@@ -124,30 +156,27 @@ def get_event_times(node):
         if start:
             return start, end
 
-    return extract_times_from_element(node)
-
-
-def extract_html_time_range(soup):
-    """Read times from semantic elements or visible event content."""
-    for tag in soup.select(
-        "time, [itemprop='startDate'], [itemprop='endDate']"
-    ):
+    # Inspect semantic time elements
+    for tag in node.select("time"):
         start, end = parse_time_text(
             tag.get_text(" ", strip=True)
         )
 
         if start:
-            return {
-                "start_time": start,
-                "end_time": end
-            }
+            return start, end
 
-    main = soup.select_one("main, article")
+    return None, None
 
-    if main:
-        start, end = extract_times_from_element(main)
 
-        if start:
+def extract_html_time_range(soup):
+    """Extract event times from explicit schedule elements."""
+
+    for tag in soup.select("time"):
+        text = tag.get_text(" ", strip=True)
+
+        start, end = parse_schedule_text(text)
+
+        if start and end:
             return {
                 "start_time": start,
                 "end_time": end
