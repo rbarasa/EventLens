@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EventLens | Community event discovery</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+<script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body data-live="{{ 'true' if live else 'false' }}" data-max="{{ max_sources }}">
+<header class="site-header">
+  <a class="brand" href="/" aria-label="EventLens home">EventLens<span>.</span></a>
+  <nav aria-label="Main navigation"><a href="#workspace" class="active">Workspace</a><a href="#about">About</a></nav>
+</header>
+<main>
+  <section class="workspace" id="workspace">
+    <div class="intro">
+      <p class="eyebrow">Community event discovery</p>
+      <h1>Stay connected to<br>your community.</h1>
+      <p class="lead">Turn event listings into curated, readable community newsletters.</p>
+    </div>
+    <form id="sourceForm" class="source-card">
+      <h2>Event sources</h2>
+      <p class="help">Enter the URLs you would like to extract events from.</p>
+      <div id="sources">
+        <div class="source-row"><label class="sr-only" for="url1">Event source 1</label><input id="url1" type="url" placeholder="https://www.example.com/events" {% if not live %}disabled{% endif %}></div>
+      </div>
+      <button type="button" class="link-button" id="addSource" {% if not live %}disabled{% endif %}>＋ Add another source</button>
+      {% if not live %}<p class="notice">Hosted demo: explore sample results or import your own event JSON.</p>{% endif %}
+      <label class="check"><input id="enrich" type="checkbox" checked {% if not live %}disabled{% endif %}> Retrieve additional event details</label>
+      <button type="submit" class="primary" id="generate" {% if not live %}disabled{% endif %}>Generate newsletter <span aria-hidden="true">→</span></button>
+      <div class="secondary-actions">
+        <button type="button" id="demo" class="link-button">Try example</button>
+        <span aria-hidden="true">·</span><label class="link-button file-label" for="importFile">Import event JSON</label>
+        <input class="sr-only" id="importFile" type="file" accept=".json,application/json">
+      </div>
+      <div id="status" role="status" hidden><div class="progress-track"><div id="progressBar"></div></div><p id="statusText"></p></div>
+      <div id="warnings" role="alert"></div>
+    </form>
+    <div class="principles"><span>Source transparency</span><span>AI assisted summaries</span><span>Editable results</span></div>
+  </section>
+  <section class="results" id="results" hidden>
+    <div class="result-heading"><div><p class="eyebrow">Your newsletter</p><h2>Extracted events</h2></div><button class="outline" id="backToTop" type="button">New sources</button></div>
+    <div class="stats"><div><span>Events</span><strong id="count">0</strong></div><div><span>Field coverage</span><strong id="coverage">…</strong></div><div><span>Review flagged</span><strong id="flagged">0</strong></div></div>
+    <p class="result-note" id="resultNote" hidden></p>
+    <div class="toolbar"><label class="check"><input id="onlyReview" type="checkbox"> Show flagged only</label><div><button class="outline" id="copy" type="button">Copy newsletter</button> <button class="outline" id="export" type="button">Export JSON</button></div></div>
+    <p class="help" id="exportStatus" role="status"></p>
+    <div id="eventList"></div>
+  </section>
+  <section class="about" id="about">
+    <h2>About EventLens</h2>
+    <p>EventLens extracts event information from public listings and turns it into an editable community newsletter. Source links and original descriptions accompany each result so you can check the generated content.</p>
+    <p>Review indicators identify missing fields or formatting concerns. They do not establish factual accuracy. Published text should be reviewed against the original event listing.</p>
+  </section>
+</main>
+<footer><span>EventLens.</span><span>Designed for local communities.</span></footer>
+</body></html>

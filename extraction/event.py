@@ -173,6 +173,7 @@ def format_event(event):
         "end_date": event.get("end_date"),
         "start_time": event.get("start_time"),
         "end_time": event.get("end_time"),
+        "venue": event.get("venue"),
         "address": address or None,
         "event_url": event.get("event_url")
     }

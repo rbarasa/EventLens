@@ -5,10 +5,10 @@ from urllib.parse import urlparse, urljoin, urldefrag, urlsplit, urlunsplit
 import requests
 from bs4 import BeautifulSoup
 
-from event import blank, put, combine, merge_records
-from schema import extract_json_ld, extract_embedded_datetimes
-from html_parser import extract_html, extract_generic, extract_container, extract_fragment_events
-from datetime_parser import extract_html_time_range, extract_times_from_element
+from extraction.event import blank, put, combine, merge_records
+from extraction.schema import extract_json_ld, extract_embedded_datetimes
+from extraction.html_parser import extract_html, extract_generic, extract_container, extract_fragment_events, extract_detail_description
+from extraction.datetime_parser import extract_html_time_range, extract_times_from_element
 
 LOG = logging.getLogger("eventlens")
 
@@ -86,6 +86,32 @@ def fetch(session, url, timeout=20):
     response.raise_for_status()
     return BeautifulSoup(response.text, "html.parser")
 
+
+def merge_descriptions(short_description, full_description):
+    short = (short_description or "").strip()
+    full = (full_description or "").strip()
+
+    if not short:
+        return full or None
+
+    if not full:
+        return short
+
+    # Avoid duplicating identical descriptions
+    if short.casefold() == full.casefold():
+        return short
+
+    # Avoid duplication if the full description already contains the short one
+    if short.rstrip(".!?").casefold() in full.casefold():
+        return full
+
+    # Ensure proper punctuation before combining
+    if not short.endswith((".", "!", "?")):
+        short += "."
+
+    return f"{short} {full}"
+
+
 def detail_data(soup, base):
     records = extract_json_ld(soup, base)
     # Event detail pages often contain schema data even when the listing does not.
@@ -102,6 +128,14 @@ def detail_data(soup, base):
     html_times = extract_html_time_range(soup)
     for field, value in html_times.items():
         put(event, field, value, "detail_html")
+        
+    description = extract_detail_description(soup)
+
+    if description:
+        event["description"] = merge_descriptions(
+            event.get("description"),
+            description
+        )
         
     embedded_times = extract_embedded_datetimes(soup, base)
     for field, value in embedded_times.items():
@@ -166,8 +200,7 @@ def extract_page(soup, base, session=None, enrich=False, max_details=30, delay=0
                 detail_url = event.get("event_url")
 
                 if not (
-                    missing
-                    and detail_url
+                    detail_url
                     and count < max_details
                 ):
                     continue
@@ -200,27 +233,20 @@ def extract_page(soup, base, session=None, enrich=False, max_details=30, delay=0
                     else:
                         # Preserve the existing HTTP extraction path.
                         detail_soup = fetch(session, detail_url)
-
+                        
                     details = detail_data(detail_soup, detail_url)
 
                     combine(event, details)
 
-                    # Prefer more complete detail descriptions.
+                    # Combine listing and detail descriptions.
                     new_description = details.get("description")
-                    current_description = event.get("description")
 
-                    if (
-                        new_description
-                        and (
-                            not current_description
-                            or len(new_description) > len(current_description)
+                    if new_description:
+                        event["description"] = merge_descriptions(
+                            event.get("description"),
+                            new_description
                         )
-                    ):
-                        event["description"] = new_description
-                        event["field_sources"]["description"] = (
-                            details.get("field_sources", {})
-                            .get("description", "detail_page")
-                        )
+                        event["field_sources"]["description"] = "merged_description"
 
                 except Exception as exc:
                     LOG.warning(

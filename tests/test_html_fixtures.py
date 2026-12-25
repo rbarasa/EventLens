@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 
-from scraper import extract_page
-from event import format_event
+from extraction.scraper import extract_page
+from extraction.event import format_event
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -54,6 +54,7 @@ def test_output_fields(site):
         "start_time",
         "end_time",
         "address",
+        "venue",
         "event_url",
     }
 

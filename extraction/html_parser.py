@@ -1,11 +1,10 @@
-
 """Recognize event cards in known or unfamiliar HTML layouts."""
 
 import re
 from bs4 import Tag
 
-from event import blank, cleaned, put, absolute
-from datetime_parser import get_event_times, parse_date, DATE_PATTERN, parse_time_text, split_schema_datetime
+from extraction.event import blank, cleaned, put, absolute
+from extraction.datetime_parser import get_event_times, parse_date, DATE_PATTERN, parse_time_text, split_schema_datetime
 from urllib.parse import urljoin, urlsplit
 
 
@@ -475,3 +474,47 @@ def extract_fragment_events(soup, base):
         events.append(event)
 
     return events
+
+
+def extract_detail_description(soup):
+    # Prefer explicitly identified descriptions
+    selectors = (
+        '[itemprop="description"]',
+        ".event-description",
+        ".event-details",
+        ".eventDescription",
+        '[class*="description"]',
+    )
+
+    for selector in selectors:
+        element = soup.select_one(selector)
+
+        if element:
+            text = element.get_text(" ", strip=True)
+
+            if len(text) >= 30:
+                return text
+
+    # Fall back to nearby content in the event's main section
+    heading = soup.select_one("h1, h2")
+
+    if not heading:
+        return None
+
+    container = heading
+
+    for _ in range(5):
+        container = container.parent
+
+        if not container:
+            break
+
+        paragraphs = container.find_all("p")
+
+        for paragraph in paragraphs:
+            text = paragraph.get_text(" ", strip=True)
+
+            if len(text) >= 50:
+                return text
+
+    return None

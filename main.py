@@ -5,8 +5,8 @@ import logging
 from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
-from scraper import fetch, extract_page, LOG, fetch_rendered
-from event import format_event
+from extraction.scraper import fetch, extract_page, LOG, fetch_rendered
+from extraction.event import format_event
 from urllib.parse import urlparse
 import time
 

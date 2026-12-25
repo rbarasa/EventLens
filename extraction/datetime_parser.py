@@ -3,7 +3,7 @@
 
 import re
 from datetime import datetime
-from event import cleaned
+from extraction.event import cleaned
 
 
 TIME_TOKEN = r"(?:0?[1-9]|1[0-2])(?::[0-5]\d)?\s*[AP]\.?M\.?"

@@ -10,11 +10,11 @@ import time
 import pytest
 from bs4 import BeautifulSoup
 
-from datetime_parser import parse_time_text, split_schema_datetime
-from event import blank, put, combine, format_event, format_address, merge_records
-from html_parser import extract_container, extract_html, extract_generic
-from schema import extract_json_ld
-from scraper import extract_page, detail_data
+from extraction.datetime_parser import parse_time_text, split_schema_datetime
+from extraction.event import blank, put, combine, format_event, format_address, merge_records
+from extraction.html_parser import extract_container, extract_html, extract_generic
+from extraction.schema import extract_json_ld
+from extraction.scraper import extract_page, detail_data
 
 
 @pytest.fixture(autouse=True)
@@ -83,7 +83,7 @@ def test_final_json_contract():
         put(event, field, value, "fixture")
     result = format_event(event)
     assert set(result) == {"title", "description", "start_date", "end_date",
-                           "start_time", "end_time", "address", "event_url"}
+                           "start_time", "end_time", "address", "venue", "event_url"}
     assert result["address"] == "9 Pearl St, Northampton, MA"
     assert "field_sources" not in result
 
