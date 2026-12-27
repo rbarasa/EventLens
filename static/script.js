@@ -37,6 +37,42 @@ function heading(e) {
   const time = e.display_time ? (location ? ", " : " ") + (e.end_time ? "from " : "at ") + e.display_time : "";
   return (e.generated_title || e.title || "Untitled event") + location + time;
 }
+function highlightReviewWords(element, text, issues) {
+  const phrases = issues
+      .filter(issue =>
+          issue.startsWith("Verify ") && issue.includes(": ")
+      )
+      .map(issue => issue.split(": ").slice(1).join(": "))
+      .filter(Boolean)
+      .sort((a, b) => b.length - a.length);
+
+  if (!phrases.length) {
+      element.textContent = text;
+      return;
+  }
+
+  const escaped = phrases.map(phrase =>
+      phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+  );
+
+  const pattern = new RegExp(
+      `(?<![\\w-])(${escaped.join("|")})(?![\\w-])`,
+      "gi"
+  );
+
+  const parts = text.split(pattern);
+
+  parts.forEach((part, index) => {
+      if (index % 2 === 1) {
+          const highlight = node("mark", part, "review-word");
+          highlight.title = "Double check this information";
+          element.append(highlight);
+      } else {
+          element.append(document.createTextNode(part));
+      }
+  });
+}
+const reviewMessages = new WeakMap();
 function render() {
   const list = $("eventList"); list.replaceChildren();
   $("count").textContent = state.events.length;
@@ -54,7 +90,13 @@ function render() {
     const edit = node("button", "Edit", "outline"); edit.type = "button"; edit.disabled = state.busy;
     top.append(title, edit);
     const meta = node("p", [e.display_location, e.display_time].filter(Boolean).join(" · "), "meta");
-    const summary = node("p", e.summary || "No summary yet.", "summary" + (e.review.some(s=>!s.startsWith("Check missing")) ? " flagged" : ""));
+    const summary = node("p", undefined, "summary");
+
+    highlightReviewWords(
+        summary,
+        e.summary || "No summary yet.",
+        e.review
+    );
     const editPanel = node("form", undefined, "edit-panel"); editPanel.hidden = true;
     const titleLabel = node("label", "Event title"), titleInput = node("input"); titleInput.value = title.textContent; titleInput.required = true; titleInput.maxLength = 500; titleLabel.append(titleInput);
     const summaryLabel = node("label", "Summary"), summaryInput = node("textarea"); summaryInput.value = e.summary || ""; summaryInput.maxLength = 5000; summaryLabel.append(summaryInput);
@@ -63,25 +105,95 @@ function render() {
     editPanel.append(titleLabel, summaryLabel, save, document.createTextNode(" "), cancel);
     edit.onclick = () => { editPanel.hidden = false; edit.hidden = true; titleInput.focus(); };
     cancel.onclick = () => { editPanel.hidden = true; edit.hidden = false; };
-    editPanel.onsubmit = ev => {
-      ev.preventDefault();
-      e.generated_title = titleInput.value.trim() || e.title;
-      e.summary = summaryInput.value.trim() || null;
-      // Editing is not factual verification. Preserve missing source flags and mark edits for review.
-      e.review = e.review.filter(s=>s.startsWith("Check missing") || s === "Original description is missing.");
-      if (e.summary) {
-        const words = e.summary.split(/\s+/).length;
-        if (words < 8 || words > 15) e.review.push("Expected approximately 8 to 15 words, got " + words);
-        if (/\b(today|tonight|tomorrow|this weekend|this evening|this week)\b/i.test(e.summary)) e.review.push("Relative time reference");
-        e.review.push("Edited summary: verify against the source.");
-      } else e.review.push("No summary available; add one manually.");
-      render();
+    editPanel.onsubmit = async (ev) => {
+        ev.preventDefault();
+    
+        const updatedTitle = titleInput.value.trim() || e.title;
+        const updatedSummary = summaryInput.value.trim();
+    
+        save.disabled = true;
+    
+        try {
+            const response = await fetch("/api/validate", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    summary: updatedSummary
+                })
+            });
+    
+            if (!response.ok) {
+                throw new Error("Validation failed.");
+            }
+    
+            const result = await response.json();
+    
+            // Save the updated content
+            e.generated_title = updatedTitle;
+            e.summary = updatedSummary || null;
+    
+            // Preserve existing extraction concerns
+            const extractionIssues = e.review.filter(issue =>
+                issue.startsWith("Check missing") ||
+                issue === "Original description is missing." ||
+                issue === "Check the time format."
+            );
+    
+            const hadWarnings = e.review.length > 0;
+            // Replace previous summary warnings
+            e.review = [
+                ...extractionIssues,
+                ...result.review
+            ];
+
+            if (hadWarnings && e.review.length === 0) {
+                reviewMessages.set(e, "Previous warnings resolved.");
+            } else {
+                reviewMessages.delete(e);
+            }
+    
+            render();
+    
+        } catch (error) {
+            alert("Unable to validate your changes. Please try again.");
+        } finally {
+            save.disabled = false;
+        }
     };
-    card.append(top, meta, summary, editPanel);
+    card.append(top, meta);
+
+    if (Array.isArray(e.tags) && e.tags.length > 0) {
+        const tags = node("div", undefined, "event-tags");
+
+        e.tags.forEach(tag => {
+            const badge = node("span", tag, "event-tag");
+            badge.dataset.tag = tag;
+            tags.append(badge);
+        });
+
+        card.append(tags);
+    }
+
+    card.append(summary, editPanel);
+    if (reviewMessages.has(e)) {
+        const message = node(
+            "p", reviewMessages.get(e),
+            "review-status"
+        );
+    
+        message.setAttribute("role", "status");
+        card.append(message);
+    }
     if (e.review.length) {
-      const issues = node("ul", undefined, "issues");
-      e.review.forEach(issue => issues.append(node("li", "⚠ " + issue)));
-      card.append(issues);
+        const issues = node("ul", undefined, "issues");
+    
+        e.review.forEach(issue => {
+            issues.append(node("li", "⚠ " + issue));
+        });
+    
+        card.append(issues);
     }
     const links = node("div", undefined, "event-links");
     const url = safeURL(e.event_url);
@@ -147,7 +259,46 @@ $("importFile").addEventListener("change", async e => {
   finally { e.target.value = ""; }
 });
 $("onlyReview").onchange = render;
-$("backToTop").onclick = () => $("workspace").scrollIntoView({behavior:"smooth"});
+$("startOver").onclick = () => {
+  if (state.busy) return;
+
+  // Reset application state
+  state.events = [];
+  state.sequence = 1;
+
+  // Reset form and remove additional URL fields
+  $("sourceForm").reset();
+
+  while ($("sources").children.length > 1) {
+      $("sources").lastElementChild.remove();
+  }
+
+  // Clear generated results
+  $("eventList").replaceChildren();
+  $("results").hidden = true;
+
+  // Reset metrics
+  $("count").textContent = "0";
+  $("coverage").textContent = "…";
+  $("flagged").textContent = "0";
+
+  // Reset progress and validation messages
+  $("status").hidden = true;
+  $("statusText").textContent = "";
+  $("progressBar").style.width = "0%";
+  $("warnings").replaceChildren();
+  $("exportStatus").textContent = "";
+  $("resultNote").hidden = true;
+  $("onlyReview").checked = false;
+
+  syncInputs();
+
+  // Return to the submission form
+  window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+  });
+};
 $("copy").onclick = async () => {
   let last = "", text = "";
   for (const e of state.events) {

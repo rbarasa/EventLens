@@ -4,6 +4,7 @@ import json
 from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 from .network import EventSession, check_url
+from extraction.tags import extract_tags
 
 MAX_SOURCES = 5
 MAX_EVENTS = 20
@@ -121,6 +122,7 @@ def run(mode, urls, saved, enrich, summarize, hosts):
         generation_failed = False
         for i, event in enumerate(events, 1):
             event["review"] = []
+            event["tags"] = extract_tags(event)
             if mode != "demo":
                 if not event.get("summary") and event.get("description") and summarize and not generation_failed:
                     yield line("progress", message=f"Generating summary {i} of {len(events)}…")

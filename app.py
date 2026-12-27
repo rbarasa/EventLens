@@ -17,6 +17,10 @@ def create_app(local=False):
         return render_template("index.html", live=app.config["LIVE_ENABLED"],
                                max_sources=MAX_SOURCES, max_events=MAX_EVENTS)
 
+    @app.get("/about")
+    def about():
+        return render_template("about.html")
+
     @app.post("/api/generate")
     def generate():
         data = request.get_json(silent=True)
@@ -45,6 +49,24 @@ def create_app(local=False):
             hosts=allowed_hosts(),
         )), mimetype="application/x-ndjson", headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"})
 
+
+    @app.post("/api/validate")
+    def validate():
+        from newsletter.validator import validate_summary
+
+        data = request.get_json(silent=True) or {}
+        summary = data.get("summary", "")
+
+        if not isinstance(summary, str):
+            return jsonify(error="Invalid summary"), 400
+
+        issues = validate_summary(summary)
+
+        # Keep word count observations separate from review warnings
+        review = [issue for issue in issues if not issue.startswith("Expected")]
+
+        return jsonify({"review": review})
+
     @app.after_request
     def security_headers(response):
         response.headers["X-Content-Type-Options"] = "nosniff"
@@ -56,6 +78,7 @@ def create_app(local=False):
         return response
 
     return app
+
 
 # WSGI deployments default to a demo and uploaded JSON, not public network access.
 app = create_app()

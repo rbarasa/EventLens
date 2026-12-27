@@ -10,14 +10,21 @@
 <body data-live="{{ 'true' if live else 'false' }}" data-max="{{ max_sources }}">
 <header class="site-header">
   <a class="brand" href="/" aria-label="EventLens home">EventLens<span>.</span></a>
-  <nav aria-label="Main navigation"><a href="#workspace" class="active">Workspace</a><a href="#about">About</a></nav>
-</header>
+  <nav aria-label="Main navigation">
+    <a href="{{ url_for('index') }}" class="active">
+        Workspace
+    </a>
+    <a href="{{ url_for('about') }}">
+        About
+    </a>
+</nav></header>
 <main>
   <section class="workspace" id="workspace">
     <div class="intro">
-      <p class="eyebrow">Community event discovery</p>
-      <h1>Stay connected to<br>your community.</h1>
-      <p class="lead">Turn event listings into curated, readable community newsletters.</p>
+      <h1>Local discovery<br>from a new perspective.</h1>
+      <p class="lead">
+        EventLens offers a simpler way to curate and share what’s happening near you.
+      </p>
     </div>
     <form id="sourceForm" class="source-card">
       <h2>Event sources</h2>
@@ -40,17 +47,12 @@
     <div class="principles"><span>Source transparency</span><span>AI assisted summaries</span><span>Editable results</span></div>
   </section>
   <section class="results" id="results" hidden>
-    <div class="result-heading"><div><p class="eyebrow">Your newsletter</p><h2>Extracted events</h2></div><button class="outline" id="backToTop" type="button">New sources</button></div>
+    <div class="result-heading"><div><p class="eyebrow">Your newsletter</p><h2>Extracted events</h2></div><button class="outline" id="startOver" type="button">Start over</button></div>
     <div class="stats"><div><span>Events</span><strong id="count">0</strong></div><div><span>Field coverage</span><strong id="coverage">…</strong></div><div><span>Review flagged</span><strong id="flagged">0</strong></div></div>
     <p class="result-note" id="resultNote" hidden></p>
     <div class="toolbar"><label class="check"><input id="onlyReview" type="checkbox"> Show flagged only</label><div><button class="outline" id="copy" type="button">Copy newsletter</button> <button class="outline" id="export" type="button">Export JSON</button></div></div>
     <p class="help" id="exportStatus" role="status"></p>
     <div id="eventList"></div>
-  </section>
-  <section class="about" id="about">
-    <h2>About EventLens</h2>
-    <p>EventLens extracts event information from public listings and turns it into an editable community newsletter. Source links and original descriptions accompany each result so you can check the generated content.</p>
-    <p>Review indicators identify missing fields or formatting concerns. They do not establish factual accuracy. Published text should be reviewed against the original event listing.</p>
   </section>
 </main>
 <footer><span>EventLens.</span><span>Designed for local communities.</span></footer>

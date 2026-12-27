@@ -2,14 +2,27 @@
 import time
 import json
 from pathlib import Path
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 import requests
 
 from newsletter.formatter import format_events, clean_event_title
 from newsletter.validator import clean_relative_times, validate_summary
 
-MODEL = "gemma3:12b"
-OLLAMA_URL = "http://localhost:11434/api/generate"
+OLLAMA_MODE = os.getenv("OLLAMA_MODE", "local").lower()
+
+if OLLAMA_MODE == "cloud":
+    MODEL = "gemma4"
+    OLLAMA_URL = "https://ollama.com/api/generate"
+elif OLLAMA_MODE == "local":
+    MODEL = "gemma4:12b"
+    OLLAMA_URL = "http://localhost:11434/api/generate"
+else:
+    raise ValueError("Invalid Ollama mode.")
+
+OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY")
 EVENTS_PATH = Path(__file__).resolve().parent.parent / "events.json"
 
 
@@ -37,8 +50,17 @@ def summarize_event(event):
     Return only the sentence.
     """
 
+    headers = {"Content-Type": "application/json"}
+
+    if OLLAMA_MODE == "cloud":
+        if not OLLAMA_API_KEY:
+            raise RuntimeError("Ollama API key is missing.")
+
+        headers["Authorization"] = f"Bearer {OLLAMA_API_KEY}"
+
     response = requests.post(
         OLLAMA_URL,
+        headers=headers,
         json={
             "model": MODEL,
             "prompt": prompt,
@@ -48,6 +70,7 @@ def summarize_event(event):
         },
         timeout=300,
     )
+
     response.raise_for_status()
     return response.json()["response"].strip() or None
 
@@ -61,6 +84,10 @@ def main():
         events = json.load(file)
 
     print(f"Loaded {len(events)} events.", flush=True)
+    
+    print(f"\nInference mode: {OLLAMA_MODE}")
+    print(f"Model: {MODEL}")
+    
     print("\nGenerating summaries...", flush=True)
 
     for i, event in enumerate(events, start=1):

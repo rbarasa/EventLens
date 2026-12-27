@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>About | EventLens</title>
+
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body class="about-layout">
+
+    <header class="site-header">
+        <a class="brand" href="{{ url_for('index') }}">
+            EventLens<span>.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="{{ url_for('index') }}">Workspace</a>
+            <a href="{{ url_for('about') }}" class="active">
+                About
+            </a>
+        </nav>
+    </header>
+
+    <main class="about-page">
+
+        <h1>About the project.</h1>
+
+        <section class="about-content">
+
+            <h2>The purpose</h2>
+        
+            <p>
+                EventLens was created to make local event information
+                easier to discover, navigate, and share. It organizes
+                event information into a concise, curated newsletter,
+                eliminating the need to manually sort through individual
+                listings.
+            </p>
+        
+            <h2>How it works</h2>
+
+            <ol class="how-it-works">
+                <li>
+                    <strong>Submit a URL <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2"/>
+                        <path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>
+                    </svg></strong>
+                    Enter one or more links to online event listings.
+                </li>
+
+                <li>
+                    <strong>Extract event information <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/>
+                        <path d="M8 9h8M8 12h8M8 15h5"/>
+                    </svg></strong>
+                    EventLens gathers relevant details, including titles,
+                    descriptions, dates, times, and locations.
+                </li>
+
+                <li>
+                    <strong>Generate your newsletter <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2"/>
+                        <path d="M7 8h10M7 12h4M7 16h4M15 12h2M15 16h2"/>
+                    </svg></strong>
+                    Events are organized chronologically and summarized
+                    concisely.
+                </li>
+
+                <li>
+                    <strong>Review and refine <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m16 3 5 5L8 21H3v-5L16 3Z"/>
+                        <path d="m13 6 5 5"/>
+                    </svg></strong>
+                    Review your generated newsletter and make any
+                    necessary edits before sharing.
+                </li>
+
+                <li>
+                    <strong>Export and share <svg class="step-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3v12m-5-5 5 5 5-5"/>
+                        <path d="M4 16v5h16v-5"/>
+                    </svg></strong>
+                    Copy or download your curated newsletter.
+                </li>
+            </ol>
+        
+            <h2>Accuracy and transparency</h2>
+        
+            <p>
+                Every event includes its original listing and description
+                when available, making it easy to review the generated
+                content. Potential issues are highlighted for your
+                attention, and you have the flexibility to make
+                corrections before sharing your newsletter.
+            </p>
+        
+            <p>
+                Although accuracy is central to how EventLens processes
+                information, its use of AI to generate brief summaries can
+                occasionally lead to hallucinations or misinterpretations.
+                Reviewing generated content before publication is therefore
+                strongly recommended.
+            </p>
+        
+        </section>
+
+    </main>
+
+    <footer>
+        <span>EventLens.</span>
+        <span>Designed for local communities.</span>
+    </footer>
+
+</body>
+</html>
