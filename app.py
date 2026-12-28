@@ -4,6 +4,7 @@ from flask import Flask, Response, jsonify, render_template, request, stream_wit
 from webapp.pipeline import run, demo_events, MAX_SOURCES, MAX_EVENTS
 from webapp.network import allowed_hosts
 from secrets import compare_digest
+from flask_limiter import Limiter
 
 def create_app(local=False):
     app = Flask(__name__)
@@ -42,6 +43,23 @@ def create_app(local=False):
                     "WWW-Authenticate": 'Basic realm="EventLens"'
                 },
             )
+            
+    def visitor_key():
+        forwarded = request.headers.get("X-Forwarded-For")
+
+        if forwarded and not local:
+            return forwarded.split(",")[0].strip()
+
+        return request.remote_addr or "unknown"
+
+    limiter = Limiter(
+        key_func=visitor_key,
+        app=app,
+        storage_uri="memory://" if local else os.environ["REDIS_URL"],
+        default_limits=[],
+        headers_enabled=True,
+        enabled=not local,
+    )
 
     @app.get("/")
     def index():
@@ -53,6 +71,11 @@ def create_app(local=False):
         return render_template("about.html")
 
     @app.post("/api/generate")
+    @limiter.limit("5 per hour")
+    @limiter.limit(
+        "10 per hour; 30 per day",
+        key_func=lambda: "eventlens_global"
+    )
     def generate():
         data = request.get_json(silent=True)
         if not isinstance(data, dict):
@@ -107,6 +130,15 @@ def create_app(local=False):
             "img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'"
         )
         return response
+    
+    @app.errorhandler(429)
+    def rate_limit_exceeded(error):
+        return jsonify(
+            error=(
+                "The generation limit has been reached. "
+                "Please try again later."
+            )
+        ), 429
 
     return app
 
