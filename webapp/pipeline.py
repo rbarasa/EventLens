@@ -131,8 +131,14 @@ def run(mode, urls, saved, enrich, summarize, hosts):
                         event["summary"] = as_text(summarize_event(event))
                         if event["summary"]:
                             event["summary"] = clean_relative_times(event["summary"])
-                    except Exception:
+                    except Exception as exc:
+                        import logging
+
+                        logging.getLogger(__name__).exception(
+                            "Summary generation failed: %s", exc
+                        )
                         generation_failed = True
+                        
                         yield line("warning", message="The summary model could not be reached. Extracted events are still available for editing.")
                 if event.get("summary"):
                     event["review"].extend(validate_summary(event["summary"]))

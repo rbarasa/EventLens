@@ -23,6 +23,11 @@ else:
     raise ValueError("Invalid Ollama mode.")
 
 OLLAMA_API_KEY = os.getenv("OLLAMA_API_KEY")
+print(f"Ollama mode: {OLLAMA_MODE}", flush=True)
+print(f"Ollama model: {MODEL}", flush=True)
+print(f"Ollama endpoint: {OLLAMA_URL}", flush=True)
+print(f"API key present: {bool(OLLAMA_API_KEY)}", flush=True)
+
 EVENTS_PATH = Path(__file__).resolve().parent.parent / "events.json"
 
 
