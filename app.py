@@ -3,46 +3,17 @@ import os
 from flask import Flask, Response, jsonify, render_template, request, stream_with_context
 from webapp.pipeline import run, demo_events, MAX_SOURCES, MAX_EVENTS
 from webapp.network import allowed_hosts
-from secrets import compare_digest
 from flask_limiter import Limiter
 
 def create_app(local=False):
     app = Flask(__name__)
     hosted_live = os.getenv("EVENTLENS_LIVE", "false") == "true"
-    access_password = os.getenv("EVENTLENS_ACCESS_PASSWORD")
-
-    if hosted_live and not local and not access_password:
-        raise RuntimeError("Hosted access password is missing.")
 
     app.config.update(
         MAX_CONTENT_LENGTH=2 * 1024 * 1024,
         LIVE_ENABLED=local or hosted_live,
         SUMMARY_ENABLED=local or hosted_live,
     )
-    
-    @app.before_request
-    def protect_hosted_access():
-        if local or not hosted_live:
-            return None
-
-        auth = request.authorization
-
-        if (
-            not auth
-            or auth.type != "basic"
-            or auth.username != "eventlens"
-            or not compare_digest(
-                (auth.password or "").encode(),
-                access_password.encode(),
-            )
-        ):
-            return Response(
-                "Authentication required.",
-                status=401,
-                headers={
-                    "WWW-Authenticate": 'Basic realm="EventLens"'
-                },
-            )
             
     def visitor_key():
         forwarded = request.headers.get("X-Forwarded-For")
