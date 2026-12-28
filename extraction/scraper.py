@@ -178,8 +178,6 @@ def extract_page(soup, base, session=None, enrich=False, max_details=30, delay=0
         LOG.warning("No recognizable events. The page may be a homepage, script rendered, blocked, or use an unsupported layout.")
     
     if enrich and session:
-        from playwright.sync_api import sync_playwright
-
         count = 0
         playwright = None
         browser = None
@@ -219,6 +217,8 @@ def extract_page(soup, base, session=None, enrich=False, max_details=30, delay=0
                     if needs_browser:
                         # Launch only when the first browser detail is needed.
                         if browser is None:
+                            from playwright.sync_api import sync_playwright
+                            
                             playwright = sync_playwright().start()
                             browser = playwright.chromium.launch(
                                 headless=True

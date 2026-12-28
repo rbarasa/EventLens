@@ -44,7 +44,25 @@ def extract_source(url, hosts, enrich):
             if any(urlsplit(row.get("event_url") or "").fragment.startswith("!/") for row in rows):
                 warning = "Browser based detail enrichment is not enabled in this workspace."
             else:
-                rows = extract_page(soup, response.url, session=session, enrich=True, max_details=MAX_EVENTS)
+                try:
+                    rows = extract_page(
+                        soup,
+                        response.url,
+                        session=session,
+                        enrich=True,
+                        max_details=MAX_EVENTS
+                    )
+                except Exception:
+                    import logging
+
+                    logging.getLogger(__name__).exception(
+                        "Event detail enrichment failed"
+                    )
+
+                    warning = (
+                        "Additional event details could not be retrieved. "
+                        "Showing information from the original listing."
+                    )
         if not rows:
             warning = "No events found. This source may require the existing browser based CLI."
         return [format_event(row) for row in rows], warning
